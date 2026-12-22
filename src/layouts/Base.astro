@@ -41,6 +41,9 @@ const personSchema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -49,7 +52,7 @@ const personSchema = {
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#fafaf9" />
+    <meta name="theme-color" content="#efecec" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
@@ -84,60 +87,14 @@ const personSchema = {
     >
 
     <Nav />
+    <div class="scroll-progress" aria-hidden="true">
+      <span class="scroll-progress__bar"></span>
+    </div>
     <main id="main">
       <slot />
     </main>
     <Footer />
 
-    <script>
-      // Scroll reveal
-      const revealEls = document.querySelectorAll('[data-reveal]');
-      if ('IntersectionObserver' in window && revealEls.length > 0) {
-        const revealObserver = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                revealObserver.unobserve(entry.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
-        );
-        revealEls.forEach((el) => revealObserver.observe(el));
-      } else {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
-      }
-
-      // Active-section highlight in the nav
-      const sections = Array.from(document.querySelectorAll('main section[id]'));
-      const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
-      if (sections.length > 0 && navLinks.length > 0) {
-        let ticking = false;
-        const updateActive = () => {
-          ticking = false;
-          const marker = window.scrollY + window.innerHeight * 0.35;
-          let current;
-          for (const section of sections) {
-            if (section.offsetTop <= marker) current = section.id;
-          }
-          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-            current = sections[sections.length - 1].id;
-          }
-          navLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.dataset.section === current);
-          });
-        };
-        const onScroll = () => {
-          if (!ticking) {
-            ticking = true;
-            window.requestAnimationFrame(updateActive);
-          }
-        };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll, { passive: true });
-        updateActive();
-      }
-    </script>
+    <script src="../scripts/motion.ts"></script>
   </body>
 </html>

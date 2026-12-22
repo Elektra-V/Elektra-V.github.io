@@ -1,0 +1,24 @@
+---
+import { navItems } from '../data/site';
+---
+
+<nav aria-label="Section progress" class="scroll-rail">
+  <ol class="flex flex-col items-end gap-2">
+    {
+      navItems.map((item, index) => (
+        <li>
+          <a
+            href={`#${item.id}`}
+            class="rail-link"
+            data-rail-link
+            data-section={item.id}
+            aria-label={`Go to ${item.label}`}
+          >
+            <span class="rail-label" aria-hidden="true">{item.label}</span>
+            <span class="rail-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

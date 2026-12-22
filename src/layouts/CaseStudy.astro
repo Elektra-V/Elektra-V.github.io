@@ -25,18 +25,18 @@ const { title, description, context, period, lede, meta, stack } = Astro.props;
     <div class="mx-auto max-w-3xl px-6">
       <a
         href="/#work"
-        class="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent-dark"
       >
         <span class="arrow rotate-180" aria-hidden="true">→</span> Back to selected work
       </a>
 
       <header class="mt-8">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{context} · {period}</p>
-        <h1 class="mt-3 text-3xl font-semibold leading-[1.15] tracking-tight text-ink sm:text-[2.5rem]">{title}</h1>
-        <p class="mt-5 text-lg leading-relaxed text-ink-soft">{lede}</p>
+        <p data-reveal class="text-xs font-semibold uppercase tracking-[0.18em] text-accent-dark">{context} · {period}</p>
+        <h1 data-split-reveal class="mt-3 text-3xl font-semibold leading-[1.15] tracking-tight text-ink sm:text-[2.5rem]">{title}</h1>
+        <p data-reveal style="--reveal-delay: 160ms" class="mt-5 text-lg leading-relaxed text-ink-soft">{lede}</p>
       </header>
 
-      <dl class="mt-8 grid gap-x-8 gap-y-4 rounded-2xl border border-line bg-card p-6 sm:grid-cols-2">
+      <dl data-reveal style="--reveal-delay: 200ms" class="mt-8 grid gap-x-8 gap-y-4 rounded-2xl border border-line bg-card p-6 sm:grid-cols-2">
         {
           meta.map((item) => (
             <div>
@@ -47,7 +47,7 @@ const { title, description, context, period, lede, meta, stack } = Astro.props;
         }
       </dl>
 
-      <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
+      <ul data-reveal style="--reveal-delay: 240ms" class="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
         {stack.map((item) => <li class="chip">{item}</li>)}
       </ul>
 
@@ -56,7 +56,7 @@ const { title, description, context, period, lede, meta, stack } = Astro.props;
       </div>
 
       <footer class="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
-        <a href="/#work" class="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-dark">
+        <a href="/#work" class="inline-flex items-center gap-1.5 text-sm font-medium text-accent-dark hover:text-accent-deep">
           <span class="arrow rotate-180" aria-hidden="true">→</span> All selected work
         </a>
         <a

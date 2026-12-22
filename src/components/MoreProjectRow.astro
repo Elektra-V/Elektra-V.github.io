@@ -11,7 +11,7 @@ const { project, index } = Astro.props;
 <li
   data-reveal
   style={`--reveal-delay: ${Math.min(index, 4) * 60}ms`}
-  class="group flex flex-col gap-3 px-6 py-5 transition-colors duration-200 hover:bg-paper/70 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
+  class="group flex flex-col gap-3 px-6 py-5 transition-colors duration-200 hover:bg-paper-deep/60 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
 >
   <div class="min-w-0">
     <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
@@ -32,7 +32,7 @@ const { project, index } = Astro.props;
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-dark"
+            class="inline-flex items-center gap-1 text-sm font-medium text-accent-dark transition-colors hover:text-accent-deep"
           >
             {link.label}
             <span class="arrow" aria-hidden="true">↗</span>
