@@ -31,11 +31,11 @@ export const featuredProjects: FeaturedProject[] = [
   {
     slug: 'vla-experience-replay',
     title: 'Experience Replay against Catastrophic Forgetting in Pretrained VLA Models',
-    context: "Master's thesis · Fraunhofer IAIS · in progress",
+    context: "Master's thesis at Fraunhofer IAIS · in progress",
     period: 'Expected 2027',
     cta: 'Research overview',
     summary:
-      'My master’s thesis asks how much fine-tuning a pretrained vision-language-action model erases the skills it already had — and how far Experience Replay brings them back. I built a controlled sequential-training and evaluation protocol for two open VLAs across three LIBERO task suites. Manuscript in preparation; happy to walk through it on request.',
+      'My master’s thesis examines how much fine-tuning a pretrained vision-language-action model erases previously acquired skills, and how far Experience Replay mitigates this forgetting. I developed a controlled sequential-training and evaluation protocol for two open VLAs across three LIBERO task suites. Manuscript in preparation; available for discussion on request.',
     metrics: [
       { value: '2 VLAs', label: 'SmolVLA and X-VLA in a controlled sequential protocol' },
       { value: '3 LIBERO suites', label: 'Spatial → Object → Goal, evaluated at every checkpoint' },
@@ -66,7 +66,7 @@ export const builtProjects: BaseProject[] = [
     context: 'Agentic retrieval',
     period: '2025',
     summary:
-      'An academic-paper search system that pairs a LangChain ReAct agent with a Qdrant vector store and live arXiv search, so answers are grounded in retrieved papers instead of model memory. Ships as a containerised stack with separate ingestion, LangChain and LlamaIndex API services.',
+      'An academic-paper search system that pairs a LangChain ReAct agent with a Qdrant vector store and live arXiv search, so answers are grounded in retrieved papers instead of model memory. Implemented as a containerised stack with separate ingestion, LangChain and LlamaIndex API services.',
     stack: ['Python', 'LangChain', 'ReAct', 'Qdrant', 'arXiv API', 'Docker Compose'],
     links: [{ label: 'Repository', href: 'https://github.com/Elektra-V/RAG-arxiv-query' }],
   },
@@ -75,7 +75,7 @@ export const builtProjects: BaseProject[] = [
     context: 'Agent evaluation',
     period: '2026',
     summary:
-      'A pytest suite that exercises an LLM agent end-to-end through the Scenario framework, with support for both OpenAI and custom gateway backends. Built to catch agent regressions before release — the same evaluation-first habit I bring from research.',
+      'A pytest suite that exercises an LLM agent end-to-end through the Scenario framework, with support for both OpenAI and custom gateway backends. Designed to detect agent regressions before release, reflecting an evaluation-first approach to agent development.',
     stack: ['Python', 'Scenario', 'pytest', 'OpenAI', 'uv'],
     links: [{ label: 'Repository', href: 'https://github.com/Elektra-V/scenario-framework' }],
   },
@@ -84,7 +84,7 @@ export const builtProjects: BaseProject[] = [
     context: 'Prompt optimisation',
     period: '2025',
     summary:
-      'A room-selector agent that picks meeting rooms by capacity, whiteboard and projector needs through OpenAI function calling — and improves its own prompt automatically via reinforcement-style Automatic Prompt Optimisation with the Agent-lightning framework.',
+      'A room-selection agent that identifies meeting rooms by capacity, whiteboard and projector requirements through OpenAI function calling, and improves its own prompt automatically via reinforcement-style Automatic Prompt Optimisation with the Agent-lightning framework.',
     stack: ['Python', 'Agent-lightning', 'OpenAI function calling', 'APO', 'uv'],
     links: [{ label: 'Repository', href: 'https://github.com/Elektra-V/agent-prompt-opti' }],
   },

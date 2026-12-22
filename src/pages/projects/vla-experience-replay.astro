@@ -11,7 +11,7 @@ const approach = [
   },
   {
     label: 'Checkpoint-level evaluation',
-    text: 'After every stage, each earlier suite and the current suite are evaluated across all saved checkpoints (10 tasks × 10 episodes per suite), so the curve of forgetting is visible rather than just the final score.',
+    text: 'After every stage, each earlier suite and the current suite are evaluated across all saved checkpoints (10 tasks × 10 episodes per suite), making the trajectory of forgetting visible rather than only the final score.',
   },
   {
     label: 'Controlled comparison',
@@ -27,9 +27,9 @@ const approach = [
 <CaseStudy
   title={title}
   description="Research overview: Vedika Chauhan's master's thesis in progress at Fraunhofer IAIS on how Experience Replay mitigates catastrophic forgetting in pretrained vision-language-action models."
-  context="Master's thesis · Fraunhofer IAIS"
+  context="Master's thesis at Fraunhofer IAIS"
   period="Expected 2027"
-  lede="My master’s thesis asks how much fine-tuning a pretrained vision-language-action model erases the skills it already had — and how far Experience Replay brings them back. I built a controlled sequential-training and evaluation protocol for two open VLAs across three LIBERO task suites."
+  lede="My master’s thesis examines how much fine-tuning a pretrained vision-language-action model erases previously acquired skills, and how far Experience Replay mitigates this forgetting. I developed a controlled sequential-training and evaluation protocol for two open VLAs across three LIBERO task suites."
   meta={[
     { label: 'Role', value: "Master's thesis researcher, Fraunhofer IAIS" },
     { label: 'Supervisors', value: 'Dr. Benny Stein (Fraunhofer IAIS) · Prof. Dr. Sebastian Houben (H-BRS / Fraunhofer IAIS)' },
@@ -73,13 +73,13 @@ const approach = [
     <h2 class="text-2xl font-semibold tracking-tight text-ink">Headline finding</h2>
     <div class="mt-4 rounded-2xl border border-accent/25 bg-accent-soft/60 p-6 sm:p-7">
       <p class="text-lg font-medium leading-relaxed text-ink">
-        A small replay buffer goes a long way.
+        A small replay buffer substantially mitigates forgetting.
       </p>
       <p class="mt-2 text-[15px] leading-relaxed text-ink-soft">
-        Under sequential fine-tuning, both VLAs lose earlier skills very quickly — while a modest amount of Experience
-        Replay preserves much of the earlier performance, and a larger buffer brings it close to no forgetting at little
-        cost to the new task in most stages. A low-cost intervention appears to recover most of what sequential
-        fine-tuning erases.
+        Under sequential fine-tuning, both VLAs lose earlier skills rapidly, while a modest amount of Experience Replay
+        preserves much of the earlier performance. A larger buffer brings performance close to the no-forgetting
+        baseline at little cost to the new task in most stages. A low-cost intervention appears to recover most of what
+        sequential fine-tuning erases.
       </p>
     </div>
     <p class="mt-4 text-sm leading-relaxed text-muted">
@@ -92,10 +92,10 @@ const approach = [
   <section>
     <div class="flex flex-col gap-4 rounded-2xl border border-dashed border-line bg-card px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h2 class="text-base font-semibold text-ink">Not yet public — happy to talk about it</h2>
+        <h2 class="text-base font-semibold text-ink">Not yet public — available on request</h2>
         <p class="mt-1 text-sm leading-relaxed text-muted">
-          The thesis is not yet defended or published. If you’d like a walkthrough or a summary for a PhD or research
-          application, email me and I’ll share it directly.
+          The thesis is not yet defended or published. For a presentation, summary or discussion in the context of a PhD
+          or research application, please email me.
         </p>
       </div>
       <a

@@ -34,7 +34,7 @@ const ogSvg = `
   <text x="112" y="282" font-family="${font}" font-size="86" font-weight="700" letter-spacing="-2.5" fill="#18181b">Vedika Chauhan</text>
 
   <text x="116" y="346" font-family="${font}" font-size="29" font-weight="500" fill="#3f3f46">LLM agents, RAG systems — and the</text>
-  <text x="116" y="386" font-family="${font}" font-size="29" font-weight="500" fill="#3f3f46">evaluation that keeps them honest.</text>
+  <text x="116" y="386" font-family="${font}" font-size="29" font-weight="500" fill="#3f3f46">evaluation that makes them reliable.</text>
 
   <line x1="116" y1="446" x2="720" y2="446" stroke="#e7e5e4" stroke-width="2"/>
 

@@ -12,12 +12,12 @@ export const researchFocus: ResearchFocus[] = [
   {
     title: 'Explainable AI for speech',
     description:
-      'Phoneme-level attribution methods that make end-to-end automatic speech recognition models inspectable without retraining them.',
+      'Phoneme-level attribution methods for inspecting end-to-end automatic speech recognition models without retraining them.',
   },
   {
     title: 'Evaluation of LLM agents',
     description:
-      'Simulated users, LLM-as-judge and regression testing to measure agent behaviour before and after changes.',
+      'Simulated users, LLM-as-judge and regression testing to evaluate agent behaviour before and after changes.',
   },
 ];
 

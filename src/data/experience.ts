@@ -14,12 +14,12 @@ export const experience: ExperienceEntry[] = [
     place: 'Germany',
     period: 'Sep 2025 – Present',
     bullets: [
-      'Built an automated evaluation setup for LLM agents with a simulated user, LLM-as-judge and pytest, catching regressions before release.',
-      'Built an agentic LLM search tool with an MCP server, usable from any LLM client.',
-      'Developed RAG and agent workflows with LangGraph on local LLMs, with no external API calls.',
-      'Built a containerised pipeline (Docker, LeRobot) for reproducible VLA training on a shared GPU cluster.',
+      'Developed an automated evaluation framework for LLM agents using simulated users, LLM-as-judge and pytest, identifying regressions before release.',
+      'Developed an agentic LLM search tool with an MCP server, compatible with any LLM client.',
+      'Developed RAG and agent workflows with LangGraph on local LLMs, requiring no external API calls.',
+      'Developed a containerised pipeline (Docker, LeRobot) for reproducible VLA training on a shared GPU cluster.',
       'Ran continual-learning experiments on SmolVLA, X-VLA and π0 across LIBERO task suites and built reproducible training and evaluation pipelines.',
-      'Fixed a scheduler bug and an evaluation deadlock that were blocking experiments.',
+      'Diagnosed and resolved a scheduler bug and an evaluation deadlock that were blocking experiments.',
     ],
   },
   {
