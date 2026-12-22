@@ -1,0 +1,147 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+
+const title = 'Analysing and Adapting XAI Methods for Automatic Speech Recognition';
+
+const pipeline = [
+  { step: '01', label: 'Audio', detail: 'LibriSpeech dev-clean utterances, ~3.5 s each' },
+  { step: '02', label: 'Whisper Small', detail: '12 encoder layers · hidden dim 768 · 244M params, frozen' },
+  { step: '03', label: 'Attribution', detail: 'LRP relevance propagation + SmoothGrad on the mel spectrogram' },
+  { step: '04', label: 'Phoneme alignment', detail: 'Montreal Forced Aligner boundaries → per-phoneme scores' },
+];
+
+const findings = [
+  { value: '4.33 vs 3.1', label: 'Mean LRP attribution for vowels vs consonants' },
+  { value: '1.4 : 1', label: 'Vowel-to-consonant attribution ratio (1.2 : 1 for SmoothGrad)' },
+  { value: '2.98 – 6.02', label: 'Range of LRP attribution across phoneme categories' },
+];
+---
+
+<CaseStudy
+  title={title}
+  description="R&D case study: a phoneme-level interpretability pipeline for Whisper combining Layer-wise Relevance Propagation, SmoothGrad and Montreal Forced Aligner boundaries."
+  context="R&D project · Fraunhofer FKIE & H-BRS"
+  period="2025"
+  lede="Whisper transcribes speech in a single end-to-end model, which makes its decisions hard to inspect. My R&D project built a phoneme-level interpretability pipeline that combines Layer-wise Relevance Propagation and SmoothGrad with forced alignment — and used it to compare how much relevance vowels and consonants carry."
+  meta={[
+    { label: 'Role', value: 'R&D project · M.Sc. Autonomous Systems, Hochschule Bonn-Rhein-Sieg at Fraunhofer FKIE' },
+    { label: 'Supervisors', value: 'Prof. Dr. Martin E. Müller (H-BRS) · Roman Bartolosch (Fraunhofer FKIE) · Youssef Mahmoud Youssef (H-BRS)' },
+    { label: 'Submitted', value: 'February 2025' },
+    { label: 'Result', value: 'Defended with grade 1.7 (German scale, 1 = best)' },
+  ]}
+  stack={['Python', 'Whisper Small', 'LRP', 'SmoothGrad', 'Montreal Forced Aligner', 'LibriSpeech']}
+>
+  <!-- Motivation -->
+  <section>
+    <h2 class="text-2xl font-semibold tracking-tight text-ink">Why explain Whisper?</h2>
+    <p class="mt-4 text-base leading-relaxed text-ink-soft">
+      Automatic speech recognition powers virtual assistants and customer-support bots, yet end-to-end models such as
+      Whisper are opaque: it is hard to say which parts of an audio signal drive a transcription. Model-agnostic methods
+      like LIME and SHAP give broad explanations but often lack the depth needed to inspect a speech model at the level of
+      individual sounds.
+    </p>
+    <p class="mt-4 text-base leading-relaxed text-ink-soft">
+      The goal was a practical framework that explains a state-of-the-art ASR model <strong class="font-medium text-ink">at
+      phoneme granularity, without additional model training</strong> — borrowing attribution methods from image, NLP and
+      time-series explainability and validating them against the spectrogram.
+    </p>
+  </section>
+
+  <!-- Pipeline -->
+  <section>
+    <h2 class="text-2xl font-semibold tracking-tight text-ink">The pipeline</h2>
+    <p class="mt-4 text-base leading-relaxed text-ink-soft">
+      Each utterance is passed through Whisper once; LRP and SmoothGrad produce relevance maps over the mel spectrogram,
+      and Montreal Forced Aligner (MFA) boundaries let those maps be aggregated into per-phoneme attribution scores.
+    </p>
+
+    <ol class="mt-6 grid gap-3 sm:grid-cols-2">
+      {
+        pipeline.map((item) => (
+          <li class="rounded-2xl border border-line bg-card p-5">
+            <span class="text-xs font-semibold tracking-[0.14em] text-accent">{item.step}</span>
+            <h3 class="mt-2 text-base font-semibold text-ink">{item.label}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{item.detail}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <ul class="mt-6 space-y-2.5 text-[15px] leading-relaxed text-ink-soft">
+      <li class="flex gap-3">
+        <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+        <span><strong class="font-medium text-ink">Whisper Small</strong> — 12 encoder layers, hidden dimension 768 — was used as-is (recognition accuracy stayed constant throughout; the study is about interpretability, not model performance).</span>
+      </li>
+      <li class="flex gap-3">
+        <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+        <span><strong class="font-medium text-ink">Data:</strong> ten utterances from LibriSpeech dev-clean were analysed in experiments on an Intel Core i7 machine. The report walks through one reference utterance, “The juice of lemons makes fine punch”, to show the full analysis and visualisation pipeline.</span>
+      </li>
+      <li class="flex gap-3">
+        <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+        <span><strong class="font-medium text-ink">Validation:</strong> attribution maps were compared against mel-spectrogram structure (80 mel bins over ~3.5 s) and across phoneme categories — vowels, consonants, stops, fricatives and nasals.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Findings -->
+  <section>
+    <h2 class="text-2xl font-semibold tracking-tight text-ink">What the attributions showed</h2>
+
+    <dl class="mt-6 grid gap-3 sm:grid-cols-3">
+      {
+        findings.map((item) => (
+          <div class="flex flex-col-reverse rounded-2xl border border-line bg-card p-5">
+            <dt class="mt-1.5 text-xs leading-snug text-muted">{item.label}</dt>
+            <dd class="text-xl font-semibold tracking-tight text-ink">{item.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <ul class="mt-6 space-y-3 text-[15px] leading-relaxed text-ink-soft">
+      <li class="flex gap-3">
+        <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+        <span><strong class="font-medium text-ink">Vowels matter most.</strong> Vowels received significantly higher LRP attributions (average 4.33) than consonants (average 3.1), a vowel-to-consonant ratio of roughly 1.4:1. SmoothGrad agreed but more mildly (1.2:1), with values several orders of magnitude smaller (0.0001–0.0002).</span>
+      </li>
+      <li class="flex gap-3">
+        <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+        <span><strong class="font-medium text-ink">Word-initial sounds stand out.</strong> LRP scores for word-initial phonemes were very high — up to 6.02 for /DH/ in “the”, the highest overall — while SmoothGrad stayed more consistent across positions.</span>
+      </li>
+      <li class="flex gap-3">
+        <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+        <span><strong class="font-medium text-ink">The two methods are complementary.</strong> LRP showed strong, broad-spectrum relevance for vowels (scores of 3.5–4.8) and highlighted sustained energy; SmoothGrad emphasised dynamic transitions and distributed relevance more uniformly. For the vowel /UW/ in “juice”, LRP captured onset/offset structure differently from SmoothGrad.</span>
+      </li>
+      <li class="flex gap-3">
+        <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+        <span><strong class="font-medium text-ink">Some sounds stay quiet.</strong> Stop consonants (/P/, /K/) and nasals (/M/, /N/) received low attribution, and slight relevance “bleeding” across phoneme boundaries suggests the model uses context from neighbouring phonemes.</span>
+      </li>
+      <li class="flex gap-3">
+        <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+        <span><strong class="font-medium text-ink">Alignment quality matters.</strong> Phoneme alignment strongly affected XAI quality; structured forced alignment appears important for interpretability, particularly with coarticulation and rapid speech.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Reflections -->
+  <section>
+    <h2 class="text-2xl font-semibold tracking-tight text-ink">Reflections &amp; limitations</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-2xl border border-line bg-card p-6">
+        <h3 class="text-sm font-semibold uppercase tracking-[0.14em] text-accent">What I took from it</h3>
+        <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-soft">
+          <li>Explaining a speech model at phoneme level is feasible without retraining it, by combining attribution methods with forced alignment.</li>
+          <li>Different attribution methods reveal different properties of the same model — a multi-method view is more informative than any single technique.</li>
+          <li>Building the visualisation pipeline (spectrogram + heat-map + per-phoneme scores) was as important as the scores themselves for making the results interpretable.</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-line bg-card p-6">
+        <h3 class="text-sm font-semibold uppercase tracking-[0.14em] text-muted">Limitations</h3>
+        <ul class="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+          <li>This is a preliminary, exploratory framework: only a subset of utterances was analysed in depth, and broader testing is needed before drawing generalisable conclusions.</li>
+          <li>Acoustic variability in speech and phoneme-boundary accuracy both limit attribution, so MFA alignment would need further validation.</li>
+          <li>The report’s claims are deliberately hedged — the observations are a basis for systematic follow-up, not settled facts about Whisper.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</CaseStudy>

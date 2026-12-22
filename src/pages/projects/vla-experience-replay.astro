@@ -1,0 +1,109 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import { site } from '../../data/site';
+
+const title = 'Experience Replay against Catastrophic Forgetting in Pretrained VLA Models';
+
+const approach = [
+  {
+    label: 'Models & protocol',
+    text: 'Two pretrained vision-language-action models — SmolVLA (0.45B) and X-VLA (0.9B) — are trained on three LIBERO suites in a fixed order: Spatial → Object → Goal. Each stage continues from the previous stage’s final checkpoint.',
+  },
+  {
+    label: 'Checkpoint-level evaluation',
+    text: 'After every stage, each earlier suite and the current suite are evaluated across all saved checkpoints (10 tasks × 10 episodes per suite), so the curve of forgetting is visible rather than just the final score.',
+  },
+  {
+    label: 'Controlled comparison',
+    text: 'Two conditions compare training on the new suite alone against adding a small Experience Replay buffer of earlier episodes, using the same procedure for both models.',
+  },
+  {
+    label: 'Perturbed evaluation',
+    text: 'LIBERO-PRO position swaps and LIBERO-Plus lighting tasks test whether the findings hold when the scene changes.',
+  },
+];
+---
+
+<CaseStudy
+  title={title}
+  description="Research overview: Vedika Chauhan's master's thesis in progress at Fraunhofer IAIS on how Experience Replay mitigates catastrophic forgetting in pretrained vision-language-action models."
+  context="Master's thesis · Fraunhofer IAIS"
+  period="Expected 2027"
+  lede="My master’s thesis asks how much fine-tuning a pretrained vision-language-action model erases the skills it already had — and how far Experience Replay brings them back. I built a controlled sequential-training and evaluation protocol for two open VLAs across three LIBERO task suites."
+  meta={[
+    { label: 'Role', value: "Master's thesis researcher, Fraunhofer IAIS" },
+    { label: 'Supervisors', value: 'Dr. Benny Stein (Fraunhofer IAIS) · Prof. Dr. Sebastian Houben (H-BRS / Fraunhofer IAIS)' },
+    { label: 'Status', value: 'In progress — manuscript in preparation, not yet defended or published' },
+    { label: 'Expected completion', value: '2027' },
+  ]}
+  stack={['PyTorch', 'LeRobot', 'SmolVLA', 'X-VLA', 'LIBERO', 'Docker', 'GPU cluster']}
+>
+  <!-- Motivation -->
+  <section>
+    <h2 class="text-2xl font-semibold tracking-tight text-ink">Motivation</h2>
+    <p class="mt-4 text-base leading-relaxed text-ink-soft">
+      Vision-language-action models are pretrained on large amounts of robot data and then fine-tuned to new robots and
+      tasks. What that fine-tuning does to the skills the model already had is surprisingly unclear: the literature
+      reports severe forgetting in some settings and forgetting resistance in others, and no study had tested a small,
+      openly trainable VLA under a controlled sequential protocol.
+    </p>
+    <p class="mt-4 text-base leading-relaxed text-ink-soft">
+      The thesis studies that question directly, with Experience Replay as a single, simple intervention: if forgetting
+      is the problem, how much of it can a small buffer of earlier experience undo?
+    </p>
+  </section>
+
+  <!-- Approach -->
+  <section>
+    <h2 class="text-2xl font-semibold tracking-tight text-ink">Approach</h2>
+    <div class="mt-6 grid gap-4">
+      {
+        approach.map((item) => (
+          <div class="rounded-2xl border border-line bg-card p-5">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.12em] text-accent">{item.label}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-ink-soft">{item.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Headline finding -->
+  <section>
+    <h2 class="text-2xl font-semibold tracking-tight text-ink">Headline finding</h2>
+    <div class="mt-4 rounded-2xl border border-accent/25 bg-accent-soft/60 p-6 sm:p-7">
+      <p class="text-lg font-medium leading-relaxed text-ink">
+        A small replay buffer goes a long way.
+      </p>
+      <p class="mt-2 text-[15px] leading-relaxed text-ink-soft">
+        Under sequential fine-tuning, both VLAs lose earlier skills very quickly — while a modest amount of Experience
+        Replay preserves much of the earlier performance, and a larger buffer brings it close to no forgetting at little
+        cost to the new task in most stages. A low-cost intervention appears to recover most of what sequential
+        fine-tuning erases.
+      </p>
+    </div>
+    <p class="mt-4 text-sm leading-relaxed text-muted">
+      The full analysis — including replay ratios, sweeps and perturbed evaluations — is part of the manuscript in
+      preparation.
+    </p>
+  </section>
+
+  <!-- On request -->
+  <section>
+    <div class="flex flex-col gap-4 rounded-2xl border border-dashed border-line bg-card px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h2 class="text-base font-semibold text-ink">Not yet public — happy to talk about it</h2>
+        <p class="mt-1 text-sm leading-relaxed text-muted">
+          The thesis is not yet defended or published. If you’d like a walkthrough or a summary for a PhD or research
+          application, email me and I’ll share it directly.
+        </p>
+      </div>
+      <a
+        href={`mailto:${site.email}?subject=${encodeURIComponent('Question about your master’s thesis')}`}
+        class="btn btn-primary shrink-0"
+      >
+        Email me <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</CaseStudy>

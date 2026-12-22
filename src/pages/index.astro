@@ -1,0 +1,424 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import FeaturedCard from '../components/FeaturedCard.astro';
+import BuiltCard from '../components/BuiltCard.astro';
+import MoreProjectRow from '../components/MoreProjectRow.astro';
+import headshot from '../assets/headshot.jpg';
+import { site } from '../data/site';
+import { featuredProjects, builtProjects, moreProjects } from '../data/projects';
+import { experience, education } from '../data/experience';
+import { skillGroups, spokenLanguages } from '../data/skills';
+import { researchFocus, manuscripts, supervisors } from '../data/research';
+---
+
+<Base>
+  <!-- ============ HERO ============ -->
+  <section id="top" class="relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-36">
+    <div class="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid items-center gap-12 md:grid-cols-[1.12fr_0.88fr] md:gap-10">
+        <div>
+          <p
+            data-reveal
+            class="inline-flex items-center gap-2 rounded-full border border-line bg-card/80 px-3 py-1 text-xs font-medium text-ink-soft"
+          >
+            <span class="relative flex size-2" aria-hidden="true">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+              <span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
+            </span>
+            {site.availability}
+          </p>
+
+          <h1 data-reveal style="--reveal-delay: 60ms" class="mt-6 text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
+            Vedika Chauhan
+          </h1>
+
+          <p data-reveal style="--reveal-delay: 120ms" class="mt-4 text-xl font-medium tracking-tight text-ink-soft sm:text-2xl">
+            AI engineer and applied researcher building <span class="text-accent">LLM agents and RAG systems</span> — and the evaluation that keeps them honest.
+          </p>
+
+          <p data-reveal style="--reveal-delay: 180ms" class="mt-5 max-w-xl text-base leading-relaxed text-muted">
+            2.5 years of applied research at Fraunhofer and 3 years in industry at Infosys. I take agentic systems from prototype
+            to production, with automated evaluation that catches regressions before release.
+          </p>
+
+          <div data-reveal style="--reveal-delay: 240ms" class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#work" class="btn btn-primary">View selected work <span class="arrow" aria-hidden="true">→</span></a>
+            <a href={site.cv} download class="btn btn-secondary">Download CV</a>
+            <a href={`mailto:${site.email}`} class="btn btn-ghost">Email me</a>
+          </div>
+        </div>
+
+        <div data-reveal style="--reveal-delay: 200ms" class="relative mx-auto w-full max-w-[22rem] md:max-w-none">
+          <div
+            class="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-accent/20 via-accent/5 to-transparent blur-2xl"
+            aria-hidden="true"
+          >
+          </div>
+          <Picture
+            src={headshot}
+            formats={['avif', 'webp']}
+            widths={[320, 480, 640]}
+            sizes="(min-width: 768px) 360px, 80vw"
+            alt="Vedika Chauhan standing in front of a humanoid robot at an exhibition"
+            class="aspect-square w-full rounded-[2rem] object-cover shadow-2xl shadow-ink/15 ring-1 ring-ink/10"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <div
+            class="absolute -bottom-5 left-5 hidden rounded-2xl border border-line bg-card/95 px-4 py-3 shadow-lg shadow-ink/10 backdrop-blur sm:block"
+          >
+            <p class="text-xs font-medium text-muted">Currently</p>
+            <p class="mt-0.5 text-sm font-semibold text-ink">M.Sc. thesis in progress · Fraunhofer IAIS</p>
+          </div>
+        </div>
+      </div>
+
+      <dl
+        data-reveal
+        style="--reveal-delay: 120ms"
+        class="mt-20 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3"
+      >
+        <div class="bg-card px-6 py-5">
+          <dt class="text-xs font-medium uppercase tracking-[0.14em] text-muted">Applied research</dt>
+          <dd class="mt-2 text-2xl font-semibold tracking-tight text-ink">2.5 years</dd>
+          <dd class="mt-1 text-sm text-muted">Fraunhofer IAIS &amp; FKIE</dd>
+        </div>
+        <div class="bg-card px-6 py-5">
+          <dt class="text-xs font-medium uppercase tracking-[0.14em] text-muted">Industry</dt>
+          <dd class="mt-2 text-2xl font-semibold tracking-tight text-ink">3 years</dd>
+          <dd class="mt-1 text-sm text-muted">Infosys · Azure data platform</dd>
+        </div>
+        <div class="bg-card px-6 py-5">
+          <dt class="text-xs font-medium uppercase tracking-[0.14em] text-muted">Education</dt>
+          <dd class="mt-2 text-2xl font-semibold tracking-tight text-ink">M.Sc. · expected 2027</dd>
+          <dd class="mt-1 text-sm text-muted">Autonomous Systems · H-BRS</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section id="work" class="py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <SectionHeader
+        kicker="01 · Selected work"
+        title="Research and engineering, shipped."
+        intro="Research and engineering — I like building systems and measuring whether they actually work. Two research projects (one manuscript in preparation), three agent and retrieval systems with public code, and earlier team projects."
+      />
+
+      <h3
+        data-reveal
+        class="mt-12 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-muted"
+      >
+        <span>Research</span>
+        <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+      </h3>
+
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        {featuredProjects.map((project, index) => <FeaturedCard project={project} index={index} />)}
+      </div>
+
+      <h3
+        data-reveal
+        class="mt-16 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-muted"
+      >
+        <span>Engineering · agent &amp; retrieval systems</span>
+        <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+      </h3>
+
+      <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {builtProjects.map((project, index) => <BuiltCard project={project} index={index} />)}
+      </div>
+
+      <h3
+        data-reveal
+        class="mt-16 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-muted"
+      >
+        <span>More projects</span>
+        <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+      </h3>
+
+      <ul class="mt-6 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-card">
+        {moreProjects.map((project, index) => <MoreProjectRow project={project} index={index} />)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section id="research" class="border-y border-line bg-stone-100/60 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <SectionHeader
+        kicker="02 · Research"
+        title="Questions I’m working on."
+        intro="My research sits between robot learning, speech interpretability and LLM evaluation — with an emphasis on controlled experiments and measuring what actually matters."
+      />
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <div data-reveal class="rounded-3xl border border-line bg-card p-6 sm:p-7">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-muted">Research focus</h3>
+          <ul class="mt-5 space-y-5">
+            {
+              researchFocus.map((item) => (
+                <li class="flex gap-3">
+                  <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                  <div>
+                    <h4 class="text-[15px] font-semibold leading-snug text-ink">{item.title}</h4>
+                    <p class="mt-1 text-sm leading-relaxed text-muted">{item.description}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div data-reveal style="--reveal-delay: 90ms" class="rounded-3xl border border-line bg-card p-6 sm:p-7">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-muted">Manuscripts &amp; reports</h3>
+          <ul class="mt-5 space-y-6">
+            {
+              manuscripts.map((item) => (
+                <li>
+                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                    <span class="text-xs font-semibold uppercase tracking-[0.12em] text-accent">{item.kind}</span>
+                    <span class="text-xs text-muted">{item.venue} · {item.year}</span>
+                  </div>
+                  <h4 class="mt-1.5 text-[15px] font-semibold leading-snug text-ink">{item.title}</h4>
+                  <p class="mt-1 text-sm leading-relaxed text-muted">{item.status}</p>
+                  {item.href && (
+                    <a
+                      href={item.href}
+                      class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-dark"
+                    >
+                      {item.cta ?? 'Read more'} <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div
+        data-reveal
+        class="mt-6 flex flex-col gap-3 rounded-2xl border border-dashed border-line bg-card/60 px-6 py-5 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+      >
+        <p class="text-muted">
+          <span class="font-medium text-ink-soft">Supervisors &amp; mentors:</span> {supervisors.join(' · ')}
+        </p>
+        <a
+          href={`mailto:${site.email}?subject=${encodeURIComponent('Question about your research')}`}
+          class="shrink-0 font-medium text-accent hover:text-accent-dark"
+        >
+          For unpublished work, email me <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" class="py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <SectionHeader
+        kicker="03 · Experience"
+        title="Research and industry, in sequence."
+      />
+
+      <ol class="relative ml-2 mt-12 space-y-12 border-l border-line pl-8">
+        {
+          experience.map((job, index) => (
+            <li data-reveal style={`--reveal-delay: ${index * 80}ms`} class="relative">
+              <span
+                class="absolute -left-[38px] top-1.5 size-3 rounded-full border-2 border-accent bg-paper"
+                aria-hidden="true"
+              />
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 class="text-lg font-semibold tracking-tight text-ink">
+                  {job.role} <span class="font-normal text-muted">· {job.org}</span>
+                </h3>
+                <p class="text-sm font-medium text-muted">{job.period}</p>
+              </div>
+              <p class="mt-0.5 text-sm text-muted">{job.place}</p>
+
+              <ul class="mt-4 space-y-2.5 text-[15px] leading-relaxed text-ink-soft">
+                {job.bullets.map((bullet) => (
+                  <li class="flex gap-3">
+                    <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {job.highlight && (
+                <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent-dark">
+                  <span aria-hidden="true">★</span> {job.highlight}
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="mt-16">
+        <h3 data-reveal class="text-sm font-semibold uppercase tracking-[0.16em] text-muted">Education</h3>
+        <div class="mt-5 grid gap-4 md:grid-cols-2">
+          {
+            education.map((entry, index) => (
+              <div
+                data-reveal
+                style={`--reveal-delay: ${index * 80}ms`}
+                class="rounded-2xl border border-line bg-card p-6"
+              >
+                <p class="text-xs font-medium text-muted">{entry.period}</p>
+                <h4 class="mt-1.5 font-semibold text-ink">{entry.degree}</h4>
+                <p class="text-sm text-ink-soft">{entry.school}</p>
+                {entry.detail && <p class="mt-3 text-sm leading-relaxed text-muted">{entry.detail}</p>}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="border-y border-line bg-stone-100/60 py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <SectionHeader kicker="04 · Toolkit" title="What I work with." />
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          skillGroups.map((group, index) => (
+            <div
+              data-reveal
+              style={`--reveal-delay: ${index * 70}ms`}
+              class="rounded-3xl border border-line bg-card p-6 sm:p-7"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="size-2 rounded-full bg-accent" aria-hidden="true" />
+                <h3 class="text-base font-semibold tracking-tight text-ink">{group.label}</h3>
+              </div>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li class="chip">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <p data-reveal class="mt-6 text-sm text-muted">
+        <span class="font-medium text-ink-soft">Languages:</span> {spokenLanguages}
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="py-20 sm:py-24">
+    <div class="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div>
+        <SectionHeader kicker="05 · About" title="A researcher who likes systems that ship." />
+
+        <div data-reveal class="mt-6 space-y-4 text-[15px] leading-relaxed text-ink-soft">
+          <p>
+            I’m an AI engineer and applied researcher working where applied research meets production engineering. At
+            Fraunhofer IAIS I build agentic LLM systems, RAG pipelines and the automated evaluations that keep them
+            reliable — simulated users, LLM-as-judge and pytest suites that catch regressions before release.
+          </p>
+          <p>
+            Before that I spent three years at Infosys debugging a large Azure-based customer data platform, which is where
+            I learned to care about reproducibility, observability and fixing the root cause. I’m now finishing my M.Sc. in
+            Autonomous Systems at H-BRS; my thesis at Fraunhofer IAIS studies catastrophic forgetting in
+            vision-language-action models.
+          </p>
+          <p>
+            Outside of research I enjoy AI/ML outreach and workshop facilitation, hiking, painting and cross-cultural
+            exchange.
+          </p>
+        </div>
+      </div>
+
+      <div data-reveal style="--reveal-delay: 120ms" class="space-y-4">
+        <div class="rounded-3xl border border-line bg-card p-6">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-muted">Currently</h3>
+          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-soft">
+            <li class="flex gap-3">
+              <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <span><span class="font-medium text-ink">Student Researcher</span> · Fraunhofer IAIS</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <span>M.Sc. Autonomous Systems · H-BRS (expected Mar 2027)</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <span>{site.workAuth}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-line bg-card p-6">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-muted">Recognition &amp; service</h3>
+          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-soft">
+            <li>Employee Excellence Award · Infosys, 2021</li>
+            <li>Diversity Ambassador · H-BRS, 2024</li>
+            <li>Foundation Course Volunteer · H-BRS, 2024 &amp; 2025</li>
+            <li>Languages: {spokenLanguages}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <div
+        data-reveal
+        class="relative overflow-hidden rounded-[2rem] border border-line bg-ink px-7 py-12 text-paper sm:px-12 sm:py-16"
+      >
+        <div class="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-accent/40 blur-3xl" aria-hidden="true" />
+        <div class="pointer-events-none absolute -bottom-28 -left-16 size-64 rounded-full bg-accent/25 blur-3xl" aria-hidden="true" />
+
+        <div class="relative max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-300">06 · Contact</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+            Let’s build LLM systems that ship — and can be measured.
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-zinc-300">
+            I’m open to applied AI, research and PhD opportunities where evaluation and engineering both matter. The
+            fastest way to reach me is email.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${site.email}`} class="btn bg-white text-ink hover:bg-indigo-100">
+              Email me <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn border border-white/20 text-paper hover:border-white/60"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn border border-white/20 text-paper hover:border-white/60"
+            >
+              GitHub
+            </a>
+          </div>
+
+          <p class="mt-6 text-sm text-zinc-400">{site.email}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

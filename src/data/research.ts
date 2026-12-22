@@ -1,0 +1,60 @@
+export interface ResearchFocus {
+  title: string;
+  description: string;
+}
+
+export const researchFocus: ResearchFocus[] = [
+  {
+    title: 'Continual learning & forgetting in robot foundation models',
+    description:
+      'How sequential fine-tuning affects pretrained vision-language-action models, and which simple interventions preserve earlier skills.',
+  },
+  {
+    title: 'Explainable AI for speech',
+    description:
+      'Phoneme-level attribution methods that make end-to-end automatic speech recognition models inspectable without retraining them.',
+  },
+  {
+    title: 'Evaluation of LLM agents',
+    description:
+      'Simulated users, LLM-as-judge and regression testing to measure agent behaviour before and after changes.',
+  },
+];
+
+export interface Manuscript {
+  title: string;
+  kind: string;
+  venue: string;
+  year: string;
+  status: string;
+  href?: string;
+  cta?: string;
+}
+
+export const manuscripts: Manuscript[] = [
+  {
+    title: 'Experience Replay against Catastrophic Forgetting in Pretrained VLA Models',
+    kind: "Master's thesis",
+    venue: 'Fraunhofer IAIS · H-BRS',
+    year: 'Expected 2027',
+    status: 'Manuscript in preparation — not yet defended or published.',
+    href: '/projects/vla-experience-replay/',
+    cta: 'Read overview',
+  },
+  {
+    title: 'Analysing and Adapting XAI Methods for Automatic Speech Recognition',
+    kind: 'R&D report',
+    venue: 'Fraunhofer FKIE · H-BRS',
+    year: '2025 · Grade 1.7',
+    status: 'Phoneme-level LRP and SmoothGrad attribution pipeline for Whisper.',
+    href: '/projects/explainable-asr/',
+    cta: 'Read case study',
+  },
+];
+
+export const supervisors = [
+  'Dr. Benny Stein (Fraunhofer IAIS)',
+  'Prof. Dr. Sebastian Houben (H-BRS / Fraunhofer IAIS)',
+  'Prof. Dr. Martin E. Müller (H-BRS)',
+  'Roman Bartolosch (Fraunhofer FKIE)',
+];
