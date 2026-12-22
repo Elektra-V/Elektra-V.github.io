@@ -1,7 +1,7 @@
 export const site = {
   name: 'Vedika Chauhan',
   role: 'AI Engineer & Applied Researcher',
-  title: 'Vedika Chauhan — AI Engineer & Applied Researcher',
+  title: 'Vedika Chauhan · AI Engineer & Applied Researcher',
   description:
     'Portfolio of Vedika Chauhan, AI engineer and applied researcher working on agentic LLM systems, RAG pipelines, automated evaluation and explainable AI. 2.5 years of applied research at Fraunhofer and 3 years in industry at Infosys. Open to applied AI, research and PhD opportunities.',
   email: 'contact.vedikachauhan@gmail.com',

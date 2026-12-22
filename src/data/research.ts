@@ -37,7 +37,7 @@ export const manuscripts: Manuscript[] = [
     kind: "Master's thesis",
     venue: 'Fraunhofer IAIS · H-BRS',
     year: 'Expected 2027',
-    status: 'Manuscript in preparation — not yet defended or published.',
+    status: 'Manuscript in preparation; not yet defended or published.',
     href: '/projects/vla-experience-replay/',
     cta: 'Read overview',
   },
@@ -52,9 +52,14 @@ export const manuscripts: Manuscript[] = [
   },
 ];
 
-export const supervisors = [
-  'Dr. Benny Stein (Fraunhofer IAIS)',
-  'Prof. Dr. Sebastian Houben (H-BRS / Fraunhofer IAIS)',
-  'Prof. Dr. Martin E. Müller (H-BRS)',
-  'Roman Bartolosch (Fraunhofer FKIE)',
+export interface Reference {
+  name: string;
+  affiliation: string;
+}
+
+export const references: Reference[] = [
+  { name: 'Dr. Benny Stein', affiliation: 'Fraunhofer IAIS' },
+  { name: 'Prof. Dr. Sebastian Houben', affiliation: 'H-BRS / Fraunhofer IAIS' },
+  { name: 'Prof. Dr. Martin E. Müller', affiliation: 'H-BRS' },
+  { name: 'Roman Bartolosch', affiliation: 'Fraunhofer FKIE' },
 ];

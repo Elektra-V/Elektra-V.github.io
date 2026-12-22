@@ -70,7 +70,7 @@ const findings = [
     <ul class="mt-6 space-y-2.5 text-[15px] leading-relaxed text-ink-soft">
       <li class="flex gap-3">
         <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
-        <span><strong class="font-medium text-ink">Whisper Small</strong> — 12 encoder layers, hidden dimension 768 — was used as-is (recognition accuracy stayed constant throughout; the study is about interpretability, not model performance).</span>
+        <span><strong class="font-medium text-ink">Whisper Small</strong> (12 encoder layers, hidden dimension 768) was used as-is; recognition accuracy stayed constant throughout, as the study focuses on interpretability rather than model performance.</span>
       </li>
       <li class="flex gap-3">
         <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
@@ -78,7 +78,7 @@ const findings = [
       </li>
       <li class="flex gap-3">
         <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
-        <span><strong class="font-medium text-ink">Validation:</strong> attribution maps were compared against mel-spectrogram structure (80 mel bins over ~3.5 s) and across phoneme categories — vowels, consonants, stops, fricatives and nasals.</span>
+        <span><strong class="font-medium text-ink">Validation:</strong> attribution maps were compared against mel-spectrogram structure (80 mel bins over ~3.5 s) and across phoneme categories: vowels, consonants, stops, fricatives and nasals.</span>
       </li>
     </ul>
   </section>
@@ -105,7 +105,7 @@ const findings = [
       </li>
       <li class="flex gap-3">
         <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
-        <span><strong class="font-medium text-ink">Word-initial phonemes showed high relevance.</strong> LRP scores for word-initial phonemes were very high — up to 6.02 for /DH/ in “the”, the highest overall — while SmoothGrad stayed more consistent across positions.</span>
+        <span><strong class="font-medium text-ink">Word-initial phonemes showed high relevance.</strong> LRP scores for word-initial phonemes were very high, reaching up to 6.02 for /DH/ in “the”, the highest overall, while SmoothGrad stayed more consistent across positions.</span>
       </li>
       <li class="flex gap-3">
         <span class="mt-[0.62rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
@@ -129,17 +129,35 @@ const findings = [
       <div class="rounded-2xl border border-line bg-card p-6">
         <h3 class="text-sm font-semibold uppercase tracking-[0.14em] text-accent">Key takeaways</h3>
         <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-soft">
-          <li>Explaining a speech model at phoneme level is feasible without retraining it, by combining attribution methods with forced alignment.</li>
-          <li>Different attribution methods reveal different properties of the same model — a multi-method view is more informative than any single technique.</li>
-          <li>The visualisation pipeline (spectrogram, heat-map and per-phoneme scores) was as important as the scores themselves for interpretability.</li>
+          <li class="flex gap-2.5">
+            <span class="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+            <span>Explaining a speech model at phoneme level is feasible without retraining it, by combining attribution methods with forced alignment.</span>
+          </li>
+          <li class="flex gap-2.5">
+            <span class="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+            <span>Different attribution methods reveal different properties of the same model; a multi-method view is more informative than any single technique.</span>
+          </li>
+          <li class="flex gap-2.5">
+            <span class="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+            <span>The visualisation pipeline (spectrogram, heat-map and per-phoneme scores) was as important as the scores themselves for interpretability.</span>
+          </li>
         </ul>
       </div>
       <div class="rounded-2xl border border-line bg-card p-6">
         <h3 class="text-sm font-semibold uppercase tracking-[0.14em] text-muted">Limitations</h3>
         <ul class="mt-4 space-y-3 text-sm leading-relaxed text-muted">
-          <li>This is a preliminary, exploratory framework: only a subset of utterances was analysed in depth, and broader testing is needed before drawing generalisable conclusions.</li>
-          <li>Acoustic variability in speech and phoneme-boundary accuracy both limit attribution, so MFA alignment would need further validation.</li>
-          <li>The report states its claims cautiously: the observations provide a basis for systematic follow-up rather than definitive conclusions about Whisper.</li>
+          <li class="flex gap-2.5">
+            <span class="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+            <span>This is a preliminary, exploratory framework: only a subset of utterances was analysed in depth, and broader testing is needed before drawing generalisable conclusions.</span>
+          </li>
+          <li class="flex gap-2.5">
+            <span class="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+            <span>Acoustic variability in speech and phoneme-boundary accuracy both limit attribution, so MFA alignment would need further validation.</span>
+          </li>
+          <li class="flex gap-2.5">
+            <span class="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true"></span>
+            <span>The report states its claims cautiously: the observations provide a basis for systematic follow-up rather than definitive conclusions about Whisper.</span>
+          </li>
         </ul>
       </div>
     </div>

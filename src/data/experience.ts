@@ -54,6 +54,11 @@ export interface EducationEntry {
   school: string;
   period: string;
   detail?: string;
+  thesis?: {
+    title: string;
+    institution: string;
+  };
+  modules?: string[];
 }
 
 export const education: EducationEntry[] = [
@@ -61,8 +66,11 @@ export const education: EducationEntry[] = [
     degree: 'M.Sc. Autonomous Systems',
     school: 'Hochschule Bonn-Rhein-Sieg (H-BRS)',
     period: 'Sep 2023 – expected Mar 2027',
-    detail:
-      'Thesis at Fraunhofer IAIS: how much Experience Replay mitigates catastrophic forgetting in pretrained vision-language-action models. Modules: Robotics, Computer Vision, Deep Learning, NLP, Knowledge Graphs.',
+    thesis: {
+      title: 'Experience Replay against Catastrophic Forgetting in Pretrained VLA Models',
+      institution: 'Fraunhofer IAIS',
+    },
+    modules: ['Robotics', 'Computer Vision', 'Deep Learning', 'NLP', 'Knowledge Graphs'],
   },
   {
     degree: 'B.Tech Computer Science & Engineering',

@@ -1,4 +1,4 @@
-# Vedika Chauhan — Portfolio
+# Vedika Chauhan Portfolio
 
 Personal portfolio site for **Vedika Chauhan**, AI engineer and applied researcher.
 Built with [Astro](https://astro.build) and [Tailwind CSS v4](https://tailwindcss.com), deployed as a static site to GitHub Pages.
@@ -24,20 +24,20 @@ All content lives in typed data files; no HTML surgery needed for routine update
 |---|---|
 | `src/data/site.ts` | Name, SEO title/description, email, social links, availability, nav items |
 | `src/data/projects.ts` | Featured research cards, engineering projects, more projects |
-| `src/data/research.ts` | Research focus, manuscripts & reports, supervisors |
+| `src/data/research.ts` | Research focus, manuscripts & reports, references |
 | `src/data/experience.ts` | Experience timeline and education |
 | `src/data/skills.ts` | Skill groups and spoken languages |
 
 Case-study pages:
 
-- `src/pages/projects/vla-experience-replay.astro` — master's thesis overview (in progress; intentionally high-level, no unpublished numbers)
-- `src/pages/projects/explainable-asr.astro` — XAI for ASR case study
+- `src/pages/projects/vla-experience-replay.astro`: master's thesis overview (in progress; intentionally high-level, no unpublished numbers)
+- `src/pages/projects/explainable-asr.astro`: XAI for ASR case study
 
 ## Assets & scripts
 
-- `src/assets/headshot.jpg` — cropped square source; Astro generates responsive AVIF/WebP/JPG variants at build time.
-- `public/og.png`, `public/apple-touch-icon.png` — regenerate with `node scripts/make-assets.mjs`.
-- `public/vedika-chauhan-cv.pdf` — public CV with the phone number removed from the PDF text layer. Regenerate from `~/Downloads/Vedika_CV.pdf` with:
+- `src/assets/headshot.jpg`: cropped square source; Astro generates responsive AVIF/WebP/JPG variants at build time.
+- `public/og.png`, `public/apple-touch-icon.png`: regenerate with `node scripts/make-assets.mjs`.
+- `public/vedika-chauhan-cv.pdf`: public CV with the phone number removed from the PDF text layer. Regenerate from `~/Downloads/Vedika_CV.pdf` with:
 
   ```bash
   pip install pypdf

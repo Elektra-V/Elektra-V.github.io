@@ -39,7 +39,7 @@ export const featuredProjects: FeaturedProject[] = [
     metrics: [
       { value: '2 VLAs', label: 'SmolVLA and X-VLA in a controlled sequential protocol' },
       { value: '3 LIBERO suites', label: 'Spatial → Object → Goal, evaluated at every checkpoint' },
-      { value: 'Expected 2027', label: 'Manuscript in preparation — not yet defended' },
+      { value: 'Expected 2027', label: 'Manuscript in preparation, not yet defended' },
     ],
     stack: ['PyTorch', 'LeRobot', 'SmolVLA', 'X-VLA', 'LIBERO', 'Docker', 'GPU cluster'],
   },

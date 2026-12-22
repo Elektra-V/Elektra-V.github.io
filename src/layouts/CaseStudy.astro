@@ -20,7 +20,7 @@ interface Props {
 const { title, description, context, period, lede, meta, stack } = Astro.props;
 ---
 
-<Base title={`${title} — ${site.name}`} description={description} ogType="article">
+<Base title={`${title} · ${site.name}`} description={description} ogType="article">
   <article class="pb-20 pt-28 sm:pb-24 sm:pt-32">
     <div class="mx-auto max-w-3xl px-6">
       <a
