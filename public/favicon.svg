@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#404348"/>
-  <path d="M17 21l9.5 23h4.6L41 21h-5.6l-6.6 17.2L22.3 21H17z" fill="#FFB81D"/>
-  <path d="M50 21.5v21h-4.7v-21H50z" fill="#FFB81D" opacity=".85"/>
-  <circle cx="47.65" cy="16.4" r="3.2" fill="#C89C76"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#2E3035"/>
+  <g transform="translate(4 10)">
+    <polygon points="8,7.2 37.18,15.29 59.42,74.8 33.42,54.87" fill="#FAF8F6"/>
+    <polygon points="112,7.2 82.82,15.29 60.58,74.8 86.58,54.87" fill="#D2A64C"/>
+    <polygon points="58.84,73.07 46.13,95.6 23.31,82.02" fill="#FAF8F6"/>
+    <polygon points="61.16,73.07 73.87,95.6 96.69,82.02" fill="#C89C76"/>
+    <polygon points="60,53.71 62.6,73.36 60,100.8 57.4,73.36" fill="#FAF8F6"/>
+  </g>
 </svg>

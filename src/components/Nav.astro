@@ -8,10 +8,22 @@ const hrefFor = (id: string) => `${isHome ? '' : '/'}#${id}`;
 <header class="fixed inset-x-0 top-0 z-50 border-b border-line/80 bg-paper/95">
   <nav aria-label="Primary" class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
     <a href="/" class="group flex shrink-0 items-center gap-2.5" aria-label="Vedika Chauhan home">
-      <span
-        class="grid size-8 place-items-center rounded-lg bg-ink text-[11px] font-semibold tracking-wide text-paper transition-colors duration-200 group-hover:bg-accent"
-        aria-hidden="true">VC</span
+      <svg
+        class="size-8 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-[1.04]"
+        viewBox="0 0 128 128"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
       >
+        <rect width="128" height="128" rx="28" fill="#2E3035" />
+        <g transform="translate(4 10)">
+          <polygon points="8,7.2 37.18,15.29 59.42,74.8 33.42,54.87" fill="#FAF8F6" />
+          <polygon points="112,7.2 82.82,15.29 60.58,74.8 86.58,54.87" fill="#D2A64C" />
+          <polygon points="58.84,73.07 46.13,95.6 23.31,82.02" fill="#FAF8F6" />
+          <polygon points="61.16,73.07 73.87,95.6 96.69,82.02" fill="#C89C76" />
+          <polygon points="60,53.71 62.6,73.36 60,100.8 57.4,73.36" fill="#FAF8F6" />
+        </g>
+      </svg>
       <span class="text-sm font-semibold tracking-tight text-ink">Vedika Chauhan</span>
     </a>
 
