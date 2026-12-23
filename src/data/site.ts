@@ -9,7 +9,6 @@ export const site = {
   github: 'https://github.com/Elektra-V',
   url: 'https://elektra-v.github.io',
   cv: '/vedika-chauhan-cv.pdf',
-  availability: 'Open to applied AI, research & PhD opportunities',
   workAuth: 'Eligible to work in Germany after graduation (post-study residence permit)',
 } as const;
 

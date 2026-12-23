@@ -48,7 +48,7 @@ Case studies:
 │   └── redact-cv.py               # removes the phone number from the CV PDF text layer
 ├── src/
 │   ├── assets/headshot.jpg        # source photo; Astro emits AVIF, WebP and JPG variants
-│   ├── components/                # Nav, Footer, cards, StatementStack, ScrollRail, SectionHeader
+│   ├── components/                # Nav, Footer, cards, ScrollRail, SectionHeader
 │   ├── data/                      # typed content: site, projects, research, experience, skills
 │   ├── layouts/                   # Base (head, SEO, JSON-LD) and CaseStudy
 │   ├── pages/                     # index, 404 and projects/*
@@ -92,22 +92,9 @@ The scroll experience is deliberately framework-free: no GSAP, no ScrollTrigger 
 
 - **One frame loop.** `src/scripts/motion.ts` creates Lenis with `autoRaf: false` and drives it from a single `requestAnimationFrame` loop. `lenis.raf(time)` runs first, then every scroll-linked update reads the same scroll value in the same tick. Element offsets are cached and re-measured only on load, resize, font load or a mode change, so nothing reads layout while scrolling.
 - **Fine pointers only.** Lenis runs on devices matching `(pointer: fine)`. Touch and other coarse pointers keep native scrolling and update from a passive `scroll` listener.
-- **Shared viewport lines.** A reading line at 45% of the viewport drives the nav, section rail, work outline and timeline dots. Grouped reveals fire at 85% of the viewport. Anchor clicks land sections 88px below the top to clear the fixed header (matching `scroll-padding-top: 5.5rem`), while `#approach` lands flush with the top. A negative `scroll-margin-top` gives native scrolling on touch devices the same landing.
-- **Staged statement sequence.** `src/components/StatementStack.astro` places three statements between the hero and selected work. On desktop-sized viewports the section is a 300vh sticky stage: panel 1 settles before the pin, then panels 2 and 3 slide over the stationary previous panel, one at a time. Each sentence reveals its words once on arrival with a time-based masked reveal and holds before the next push.
-- **Compositor-only movement.** Section tints, orb glows and the statement watermark are static. Only the hero grid, headshot, contact watermark, progress bars, timeline line and incoming statement panel move during scroll. Word reveals keep a composited rest transform, so reveal transitions never invalidate layout.
-- **Graceful fallbacks.** Without JavaScript, or with `prefers-reduced-motion: reduce`, the panels sit in normal flow, all text is visible immediately and scrolling stays native. Small viewports (under 768px wide) and short viewports (under 640px tall) use the same normal-flow layout with intersection reveals.
-
-Statement timeline, measured in viewport heights of scroll inside `#approach`:
-
-| Scroll position | What happens |
-|---|---|
-| Before the pin | Panel 1 reveals its words while the section is still entering |
-| `0` to `35vh` | Panel 1 holds; the stage stays pinned |
-| `35vh` to `65vh` | Panel 2 slides over the stationary panel 1 |
-| `65vh` to `105vh` | Panel 2 reveals on arrival, then holds |
-| `105vh` to `135vh` | Panel 3 slides over the stationary panel 2 |
-| `135vh` to `200vh` | Panel 3 reveals on arrival, then holds |
-| `200vh` to `300vh` | The stage releases and scrolls away as Work enters |
+- **Shared viewport lines.** A reading line at 45% of the viewport drives the nav, section rail, work outline and timeline dots. Grouped reveals fire at 85% of the viewport. Anchor clicks land sections 88px below the top to clear the fixed header (matching `scroll-padding-top: 5.5rem`), including the hero scroll cue into selected work.
+- **Compositor-only movement.** Section tints and orb glows are static. Only the hero grid, headshot, contact watermark, progress bars and timeline line move during scroll. Word reveals keep a composited rest transform, so reveal transitions never invalidate layout.
+- **Graceful fallbacks.** Without JavaScript, or with `prefers-reduced-motion: reduce`, all text is visible immediately and scrolling stays native. Reveals on small screens use an intersection observer instead of any staged sequence.
 
 ## Design tokens
 
@@ -125,7 +112,7 @@ Tokens live in the `@theme` block of `src/styles/global.css` and are consumed as
 | `--color-accent-dark` | `#8a5800` | Small accent text on light surfaces |
 | `--color-tan` | `#c89c76` | Secondary glows, gradients and subtle details |
 
-Golden yellow (`--color-accent`) is never used as text on a light background: use `text-accent-dark` there. On the dark statement panels and the contact card, `accent` is allowed for small labels. Typography is Inter Variable, self-hosted through `@fontsource-variable/inter`.
+Golden yellow (`--color-accent`) is never used as text on a light background: use `text-accent-dark` there. On dark surfaces such as the contact card, `accent` is allowed for small labels. Typography is Inter Variable, self-hosted through `@fontsource-variable/inter`.
 
 ## Accessibility
 

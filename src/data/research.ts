@@ -58,6 +58,7 @@ export interface Reference {
 }
 
 export const references: Reference[] = [
+  { name: 'Youssef Mahmoud Youssef', affiliation: 'H-BRS' },
   { name: 'Dr. Benny Stein', affiliation: 'Fraunhofer IAIS' },
   { name: 'Prof. Dr. Sebastian Houben', affiliation: 'H-BRS / Fraunhofer IAIS' },
   { name: 'Prof. Dr. Martin E. Müller', affiliation: 'H-BRS' },

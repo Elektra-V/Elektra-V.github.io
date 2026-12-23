@@ -1,8 +1,6 @@
 import Lenis from 'lenis';
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-const easeInOutCubic = (t: number) =>
-  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasObserver = 'IntersectionObserver' in window;
 
@@ -63,22 +61,14 @@ if (prefersReduced || !hasObserver) {
   document
     .querySelectorAll<HTMLElement>('[data-reveal], [data-split-reveal]')
     .forEach((el) => el.classList.add('is-visible'));
-  document
-    .querySelectorAll<HTMLElement>('[data-statement]')
-    .forEach((el) => el.classList.add('is-revealed'));
 }
 
 if (!prefersReduced && hasObserver) {
   /* ----------------------------------------------------------------
-     1. Word-by-word mask reveals for headings, titles and statements
+     1. Word-by-word mask reveals for headings and titles
      ---------------------------------------------------------------- */
   const splitEls = Array.from(document.querySelectorAll<SplitElement>('[data-split-reveal]'));
   splitEls.forEach((el) => splitWords(el));
-
-  const statementTextEls = Array.from(
-    document.querySelectorAll<HTMLElement>('[data-statement-text]')
-  );
-  statementTextEls.forEach((el) => splitWords(el));
 
   const revealEls = Array.from(
     document.querySelectorAll<HTMLElement>('[data-reveal], [data-split-reveal]')
@@ -115,14 +105,6 @@ if (!prefersReduced && hasObserver) {
   /* ----------------------------------------------------------------
      3. Cached element references and geometry
      ---------------------------------------------------------------- */
-  const statementsEl = document.querySelector<HTMLElement>('[data-statements]');
-  const statementPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-statement]'));
-  const statementState = statementPanels.map((panel) => ({
-    panel,
-    revealed: false,
-    lastY: -1,
-  }));
-
   const parallaxItems = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]')).map(
     (el) => ({
       el,
@@ -163,7 +145,6 @@ if (!prefersReduced && hasObserver) {
   let vh = window.innerHeight;
   let docHeight = document.documentElement.scrollHeight;
   let maxScroll = Math.max(1, docHeight - vh);
-  let statementsTop = 0;
   let timelineTop = 0;
   let timelineHeight = 0;
   let workStreamTop = 0;
@@ -175,7 +156,6 @@ if (!prefersReduced && hasObserver) {
     maxScroll = Math.max(1, docHeight - vh);
 
     for (const section of sections) section.top = getDocumentTop(section.el);
-    if (statementsEl) statementsTop = getDocumentTop(statementsEl);
 
     for (const item of parallaxItems) {
       item.baseTop = getDocumentTop(item.el);
@@ -196,87 +176,7 @@ if (!prefersReduced && hasObserver) {
   };
 
   /* ----------------------------------------------------------------
-     4. Staged statement sequence
-     ---------------------------------------------------------------- */
-  const pinQuery = window.matchMedia('(min-width: 768px) and (min-height: 640px)');
-  let isStaged = false;
-  let statementObserver: IntersectionObserver | null = null;
-
-  if (statementsEl && statementPanels.length > 0) {
-    statementObserver = new IntersectionObserver(
-      (entries) => {
-        if (isStaged) return;
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            statementObserver?.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: REVEAL_ROOT_MARGIN, threshold: 0 }
-    );
-    if (!pinQuery.matches) {
-      statementPanels.forEach((panel) => statementObserver?.observe(panel));
-    }
-  }
-
-  const resetStatementState = () => {
-    for (const state of statementState) {
-      state.revealed = false;
-      state.lastY = -1;
-      state.panel.classList.remove('is-revealed');
-    }
-    statementPanels.forEach((panel, index) => {
-      if (index > 0) panel.style.transform = '';
-    });
-  };
-
-  const setStaged = (staged: boolean) => {
-    if (!statementsEl || staged === isStaged) return;
-    isStaged = staged;
-    statementsEl.classList.toggle('is-staged', staged);
-    resetStatementState();
-    if (staged) {
-      statementObserver?.disconnect();
-    } else {
-      statementPanels.forEach((panel) => statementObserver?.observe(panel));
-    }
-    requestMeasure();
-  };
-
-  const setPanelRevealed = (index: number, revealed: boolean) => {
-    const state = statementState[index];
-    if (!state || state.revealed === revealed) return;
-    state.revealed = revealed;
-    state.panel.classList.toggle('is-revealed', revealed);
-  };
-
-  const setPanelY = (index: number, y: number) => {
-    const state = statementState[index];
-    if (!state || Math.abs(state.lastY - y) < 0.01) return;
-    state.lastY = y;
-    state.panel.style.transform = `translate3d(0, ${y.toFixed(3)}%, 0)`;
-  };
-
-  const updateStatements = (scrollY: number) => {
-    if (!isStaged || statementState.length === 0) return;
-
-    // Panel 1 settles before the stage pins.
-    setPanelRevealed(0, scrollY >= statementsTop - vh * 0.3);
-
-    // 35vh to 65vh: panel 2 slides over stationary panel 1.
-    const push1 = clamp((scrollY - (statementsTop + vh * 0.35)) / (vh * 0.3));
-    setPanelY(1, (1 - easeInOutCubic(push1)) * 100);
-    setPanelRevealed(1, scrollY >= statementsTop + vh * 0.65);
-
-    // 105vh to 135vh: panel 3 slides over stationary panel 2.
-    const push2 = clamp((scrollY - (statementsTop + vh * 1.05)) / (vh * 0.3));
-    setPanelY(2, (1 - easeInOutCubic(push2)) * 100);
-    setPanelRevealed(2, scrollY >= statementsTop + vh * 1.35);
-  };
-
-  /* ----------------------------------------------------------------
-     5. Parallax layers (compositor-only transforms, cached geometry)
+     4. Parallax layers (compositor-only transforms, cached geometry)
      ---------------------------------------------------------------- */
   const updateParallax = (scrollY: number) => {
     const viewportCenter = scrollY + vh / 2;
@@ -293,7 +193,7 @@ if (!prefersReduced && hasObserver) {
   };
 
   /* ----------------------------------------------------------------
-     6. Experience timeline progress and dots
+     5. Experience timeline progress and dots
      ---------------------------------------------------------------- */
   let lastTimelineP = -1;
   const updateTimeline = (scrollY: number) => {
@@ -313,7 +213,7 @@ if (!prefersReduced && hasObserver) {
   };
 
   /* ----------------------------------------------------------------
-     7. Pinned work section: active category + progress line
+     6. Pinned work section: active category + progress line
      ---------------------------------------------------------------- */
   let lastWorkP = -1;
   const updateWork = (scrollY: number) => {
@@ -344,7 +244,7 @@ if (!prefersReduced && hasObserver) {
   };
 
   /* ----------------------------------------------------------------
-     8. Scroll progress + active section navigation
+     7. Scroll progress + active section navigation
      ---------------------------------------------------------------- */
   let lastScrollP = -1;
   const updateScrollState = (scrollY: number) => {
@@ -377,7 +277,7 @@ if (!prefersReduced && hasObserver) {
   };
 
   /* ----------------------------------------------------------------
-     9. One same-frame loop drives Lenis and every scroll-linked visual
+     8. One same-frame loop drives Lenis and every scroll-linked visual
      ---------------------------------------------------------------- */
   let needsMeasure = true;
   let needsUpdate = true;
@@ -397,7 +297,6 @@ if (!prefersReduced && hasObserver) {
     lastScrollY = scrollY;
 
     updateScrollState(scrollY);
-    updateStatements(scrollY);
     updateParallax(scrollY);
     updateTimeline(scrollY);
     updateWork(scrollY);
@@ -438,12 +337,10 @@ if (!prefersReduced && hasObserver) {
     resizeObserver.observe(document.body);
   }
 
-  pinQuery.addEventListener('change', () => setStaged(pinQuery.matches));
-  setStaged(pinQuery.matches);
   requestMeasure();
 
   /* ----------------------------------------------------------------
-     10. Anchor links: one offset source, full-screen stages land at top
+     9. Anchor links: one offset source for every in-page jump
      ---------------------------------------------------------------- */
   if (lenis) {
     const activeLenis = lenis;
@@ -483,8 +380,7 @@ if (!prefersReduced && hasObserver) {
 
       event.preventDefault();
       const targetTop = getDocumentTop(target);
-      const offset = id === 'approach' ? 0 : HEADER_OFFSET;
-      activeLenis.scrollTo(Math.max(0, targetTop - offset), { duration: 1.1 });
+      activeLenis.scrollTo(Math.max(0, targetTop - HEADER_OFFSET), { duration: 1.1 });
       if (window.location.hash !== url.hash) {
         history.pushState(null, '', url.hash);
       }

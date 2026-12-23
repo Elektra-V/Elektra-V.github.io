@@ -6,7 +6,6 @@ import FeaturedCard from '../components/FeaturedCard.astro';
 import BuiltCard from '../components/BuiltCard.astro';
 import MoreProjectRow from '../components/MoreProjectRow.astro';
 import ScrollRail from '../components/ScrollRail.astro';
-import StatementStack from '../components/StatementStack.astro';
 import headshot from '../assets/headshot.jpg';
 import { site } from '../data/site';
 import { featuredProjects, builtProjects, moreProjects } from '../data/projects';
@@ -40,21 +39,10 @@ import { researchFocus, manuscripts, references } from '../data/research';
     <div class="mx-auto max-w-6xl px-6">
       <div class="grid items-center gap-12 md:grid-cols-[1.12fr_0.88fr] md:gap-10">
         <div>
-          <p
-            data-reveal
-            class="inline-flex items-center gap-2 rounded-full border border-line bg-card/80 px-3 py-1 text-xs font-medium text-ink-soft"
-          >
-            <span class="relative flex size-2" aria-hidden="true">
-              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70"></span>
-              <span class="relative inline-flex size-2 rounded-full bg-accent-dark"></span>
-            </span>
-            {site.availability}
-          </p>
-
           <h1
             data-split-reveal
             style="--reveal-delay: 60ms"
-            class="mt-6 text-5xl font-semibold leading-[0.96] tracking-[-0.045em] text-ink sm:text-7xl xl:text-[5.25rem]"
+            class="text-5xl font-semibold leading-[0.96] tracking-[-0.045em] text-ink sm:text-7xl xl:text-[5.25rem]"
           >
             Vedika Chauhan
           </h1>
@@ -127,9 +115,9 @@ import { researchFocus, manuscripts, references } from '../data/research';
 
       <div data-reveal style="--reveal-delay: 260ms" class="mt-10 flex justify-center">
         <a
-          href="#approach"
+          href="#work"
           class="scroll-cue"
-          aria-label="Scroll to how I approach AI research and engineering"
+          aria-label="Scroll to selected work"
         >
           <span>Scroll</span>
           <span class="scroll-cue__icon" aria-hidden="true">
@@ -144,8 +132,6 @@ import { researchFocus, manuscripts, references } from '../data/research';
       </div>
     </div>
   </section>
-
-  <StatementStack />
 
   <!-- ============ WORK ============ -->
   <section id="work" class="py-20 sm:py-24">
@@ -162,17 +148,17 @@ import { researchFocus, manuscripts, references } from '../data/research';
           <div class="mt-4">
             <a class="work-step" data-work-stage-link="research" href="#work-research">
               <span class="work-step__num" aria-hidden="true">01</span>
-              <span>Research</span>
+              <span class="work-step__label">Research</span>
               <span class="work-step__flag" aria-hidden="true" />
             </a>
             <a class="work-step" data-work-stage-link="engineering" href="#work-engineering">
               <span class="work-step__num" aria-hidden="true">02</span>
-              <span>Engineering</span>
+              <span class="work-step__label">Engineering</span>
               <span class="work-step__flag" aria-hidden="true" />
             </a>
             <a class="work-step" data-work-stage-link="more" href="#work-more">
               <span class="work-step__num" aria-hidden="true">03</span>
-              <span>More projects</span>
+              <span class="work-step__label">More projects</span>
               <span class="work-step__flag" aria-hidden="true" />
             </a>
           </div>
@@ -542,7 +528,10 @@ import { researchFocus, manuscripts, references } from '../data/research';
             </a>
           </div>
 
-          <p class="mt-6 text-sm text-paper/60">{site.email}</p>
+          <a
+            href={`mailto:${site.email}`}
+            class="mt-6 inline-block text-sm font-medium text-paper/80 underline decoration-paper/30 underline-offset-4 transition-colors hover:text-accent"
+          >{site.email}</a>
         </div>
       </div>
     </div>

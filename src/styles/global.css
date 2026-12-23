@@ -169,6 +169,7 @@ html.lenis body {
 
   .arrow {
     display: inline-block;
+    transform: translate3d(0, 0, 0);
     transition: transform 0.25s ease;
   }
 
@@ -261,6 +262,7 @@ html.lenis body {
   font-size: 0.625rem;
   font-weight: 650;
   letter-spacing: 0.08em;
+  transform: scale(1);
   transition:
     background-color 0.25s ease,
     border-color 0.25s ease,
@@ -290,7 +292,7 @@ html.lenis body {
 }
 .rail-link:hover .rail-label {
   opacity: 0.92;
-  transform: none;
+  transform: translateX(0);
 }
 .rail-link.is-active .rail-num {
   background: var(--color-ink);
@@ -300,12 +302,12 @@ html.lenis body {
 }
 .rail-link:focus-visible .rail-label {
   opacity: 1;
-  transform: none;
+  transform: translateX(0);
 }
 @media (min-width: 1536px) {
   .rail-link.is-active .rail-label {
     opacity: 1;
-    transform: none;
+    transform: translateX(0);
   }
 }
 
@@ -395,215 +397,9 @@ html.lenis body {
   }
 }
 
-/* ============================================================
-   Statements: staged push sequence with one-time word reveals
-   ============================================================ */
-.statements {
-  position: relative;
-  background: var(--color-paper);
-}
-.statement-stage {
-  position: relative;
-}
-
-.statement-panel {
-  position: relative;
-  --st-bg: var(--color-paper);
-  --st-fg: var(--color-ink);
-  --st-muted: var(--color-muted);
-  --st-accent: var(--color-accent-dark);
-  --st-grid: rgb(64 67 72 / 0.11);
-  --st-mark: rgb(64 67 72 / 0.065);
-  --st-glow-a: rgb(255 184 29 / 0.42);
-  --st-glow-b: rgb(200 156 118 / 0.42);
-  background: var(--st-bg);
-  color: var(--st-fg);
-}
-.statement-panel--paper {
-  --st-bg: var(--color-paper);
-  --st-fg: var(--color-ink);
-  --st-muted: var(--color-muted);
-  --st-accent: var(--color-accent-dark);
-}
-.statement-panel--dark {
-  --st-bg: #404348;
-  --st-fg: #efecec;
-  --st-muted: rgb(239 236 236 / 0.66);
-  --st-accent: #ffb81d;
-  --st-grid: rgb(239 236 236 / 0.1);
-  --st-mark: rgb(239 236 236 / 0.07);
-  --st-glow-a: rgb(255 184 29 / 0.26);
-  --st-glow-b: rgb(200 156 118 / 0.28);
-}
-.statement-panel--gold {
-  --st-bg: #ffb81d;
-  --st-fg: #404348;
-  --st-muted: rgb(64 67 72 / 0.72);
-  --st-accent: #404348;
-  --st-grid: rgb(64 67 72 / 0.14);
-  --st-mark: rgb(64 67 72 / 0.09);
-  --st-glow-a: rgb(239 236 236 / 0.5);
-  --st-glow-b: rgb(200 156 118 / 0.55);
-}
-.statement-panel + .statement-panel {
-  border-top: 1px solid color-mix(in oklab, var(--st-fg) 12%, transparent);
-}
-
-.statement-sticky {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 76svh;
-  padding: 5.5rem 0;
-  overflow: hidden;
-  background: var(--st-bg);
-}
-
-.statement-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.statement-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, var(--st-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--st-grid) 1px, transparent 1px);
-  background-size: clamp(3.25rem, 6vw, 5.5rem) clamp(3.25rem, 6vw, 5.5rem);
-  -webkit-mask-image: radial-gradient(ellipse 95% 88% at 68% 42%, black 0%, transparent 78%);
-  mask-image: radial-gradient(ellipse 95% 88% at 68% 42%, black 0%, transparent 78%);
-}
-.statement-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(92px);
-}
-.statement-orb--a {
-  top: 6%;
-  right: 3%;
-  width: min(42vw, 36rem);
-  height: min(42vw, 36rem);
-  background: var(--st-glow-a);
-}
-.statement-orb--b {
-  bottom: -14%;
-  left: -4%;
-  width: min(32vw, 26rem);
-  height: min(32vw, 26rem);
-  background: var(--st-glow-b);
-}
-.statement-watermark {
-  position: absolute;
-  right: -0.05em;
-  bottom: -0.12em;
-  font-size: clamp(17rem, 43vw, 40rem);
-  font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.08em;
-  color: var(--st-mark);
-}
-
-.statement-inner {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-}
-.statement-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  color: var(--st-accent);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-.statement-kicker::before {
-  content: "";
-  width: 2rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.65;
-}
-.statement-text {
-  margin-top: clamp(1.25rem, 2.4vw, 2.35rem);
-  max-width: 69rem;
-  color: var(--st-fg);
-  font-size: clamp(2.05rem, 5.15vw, 4.7rem);
-  font-weight: 500;
-  line-height: 1.045;
-  letter-spacing: -0.038em;
-  text-wrap: balance;
-}
-.statement-foot {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-top: clamp(2.2rem, 4.2vw, 3.6rem);
-  color: var(--st-muted);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.statement-progress {
-  display: block;
-  width: min(11rem, 30vw);
-  height: 2px;
-  overflow: hidden;
-  background: color-mix(in oklab, var(--st-fg) 18%, transparent);
-}
-.statement-progress > span {
-  display: block;
-  height: 100%;
-  background: var(--st-accent);
-  transform-origin: left center;
-  transform: scaleX(1);
-}
-.js .statement-progress > span {
-  transform: scaleX(0);
-  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.js .statement-panel.is-revealed .statement-progress > span {
-  transform: scaleX(1);
-}
-
-/* Staged mode is added by motion.ts only on desktop-sized viewports with
-   motion allowed. Without it the three panels stay in normal document flow. */
-.statements.is-staged {
-  height: 300vh;
-  /* Native scrolling (touch / coarse pointer) cancels html's scroll-padding-top
-     so the pinned stage lands flush with the top edge, like the JS handler. */
-  scroll-margin-top: -5.5rem;
-}
-.statements.is-staged .statement-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow: hidden;
-  background: var(--color-paper);
-}
-.statements.is-staged .statement-panel {
-  position: absolute;
-  inset: 0;
-  height: 100vh;
-  border-top: 0;
-}
-.statements.is-staged .statement-sticky {
-  height: 100%;
-  min-height: 0;
-  padding: 0;
-}
-.statements.is-staged .statement-panel:not(:first-child) {
-  transform: translate3d(0, 100%, 0);
-  will-change: transform;
-}
 
 /* ============================================================
-   Word splitting, reveals and statement text
+   Word splitting and reveals
    ============================================================ */
 .js [data-reveal] {
   opacity: 0;
@@ -648,23 +444,6 @@ html.lenis body {
   transform: translate3d(0, 0, 0);
 }
 
-/* Statement text: masked word reveal triggered once per panel arrival. */
-.statement-text .word-inner {
-  display: inline-block;
-}
-.js .statement-text.is-split .word-inner {
-  opacity: 0;
-  transform: translate3d(0, 112%, 0);
-  transition:
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.5s ease;
-  transition-delay: calc(var(--wi, 0) * 36ms);
-}
-.js .statement-panel.is-revealed .statement-text.is-split .word-inner {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
 /* ============================================================
    Sub-section backgrounds
    ============================================================ */
@@ -693,9 +472,7 @@ html.lenis body {
   color: var(--color-muted);
   font-size: 0.8rem;
   font-weight: 550;
-  transition:
-    color 0.3s ease,
-    padding-left 0.3s ease;
+  transition: color 0.3s ease;
 }
 .work-step:last-child {
   border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
@@ -712,14 +489,26 @@ html.lenis body {
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+  transform: translateX(0);
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease,
-    color 0.3s ease;
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.work-step__label {
+  display: inline-block;
+  transform: translateX(0);
+  transition: transform 0.3s ease;
 }
 .work-step.is-active {
   color: var(--color-ink);
-  padding-left: 0.3rem;
+}
+/* Nudge the active step with transforms, not padding, so activation never
+   invalidates layout while the user scrolls through the work stream. */
+.work-step.is-active .work-step__num,
+.work-step.is-active .work-step__label {
+  transform: translateX(0.3rem);
 }
 .work-step.is-active .work-step__num {
   background: var(--color-accent);
@@ -740,7 +529,7 @@ html.lenis body {
 }
 .work-step.is-active .work-step__flag {
   opacity: 1;
-  transform: none;
+  transform: scale(1);
 }
 .work-progress {
   height: 3px;
@@ -816,14 +605,9 @@ html.lenis body {
     visibility: visible !important;
     transition: none !important;
   }
-  .js [data-split-reveal] .word-inner,
-  .js .statement-text .word-inner {
+  .js [data-split-reveal] .word-inner {
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
-  }
-  .js .statement-progress > span {
-    transform: scaleX(1) !important;
     transition: none !important;
   }
   *,
