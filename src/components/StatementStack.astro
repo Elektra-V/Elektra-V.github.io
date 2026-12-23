@@ -20,42 +20,49 @@ const statements = [
 const total = String(statements.length).padStart(2, '0');
 ---
 
-<section id="approach" class="statements" aria-label="How I approach AI research and engineering">
-  {
-    statements.map((statement, index) => {
-      const number = String(index + 1).padStart(2, '0');
-      return (
-        <article
-          class={`statement-panel statement-panel--${statement.theme}`}
-          data-statement
-          style={`z-index: ${index + 1};`}
-        >
-          <div class="statement-sticky">
-            <div class="statement-backdrop" aria-hidden="true">
-              <div class="statement-grid" />
-              <span class="statement-orb statement-orb--a" />
-              <span class="statement-orb statement-orb--b" />
-              <span class="statement-watermark">{number}</span>
-            </div>
+<section
+  id="approach"
+  class="statements"
+  data-statements
+  aria-label="How I approach AI research and engineering"
+>
+  <div class="statement-stage" data-statement-stage>
+    {
+      statements.map((statement, index) => {
+        const number = String(index + 1).padStart(2, '0');
+        return (
+          <article
+            class={`statement-panel statement-panel--${statement.theme}`}
+            data-statement
+            style={`z-index: ${index + 1};`}
+          >
+            <div class="statement-sticky">
+              <div class="statement-backdrop" aria-hidden="true">
+                <div class="statement-grid" />
+                <span class="statement-orb statement-orb--a" />
+                <span class="statement-orb statement-orb--b" />
+                <span class="statement-watermark">{number}</span>
+              </div>
 
-            <div class="statement-inner mx-auto w-full max-w-6xl px-6">
-              <p class="statement-kicker">{statement.label}</p>
-              <p class="statement-text" data-scrub-text>
-                {statement.text}
-              </p>
-              <div class="statement-foot" aria-hidden="true">
-                <span class="statement-progress">
-                  <span />
-                </span>
-                <span class="tabular-nums">
-                  {number} / {total}
-                </span>
-                <span class="ml-auto hidden sm:inline">Scroll</span>
+              <div class="statement-inner mx-auto w-full max-w-6xl px-6" data-statement-content>
+                <p class="statement-kicker">{statement.label}</p>
+                <p class="statement-text" data-statement-text>
+                  {statement.text}
+                </p>
+                <div class="statement-foot" aria-hidden="true">
+                  <span class="statement-progress">
+                    <span />
+                  </span>
+                  <span class="tabular-nums">
+                    {number} / {total}
+                  </span>
+                  <span class="ml-auto hidden sm:inline">Scroll</span>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
-      );
-    })
-  }
+          </article>
+        );
+      })
+    }
+  </div>
 </section>

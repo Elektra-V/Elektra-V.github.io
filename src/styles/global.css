@@ -221,7 +221,7 @@ html.lenis body {
   display: block;
   height: 100%;
   transform-origin: 0 50%;
-  transform: scaleX(var(--scroll-p, 0));
+  transform: scaleX(0);
   background: linear-gradient(90deg, var(--color-accent), var(--color-tan));
   will-change: transform;
 }
@@ -256,9 +256,7 @@ html.lenis body {
   padding: 0 0.35rem;
   border-radius: 9999px;
   border: 1px solid var(--color-line-strong);
-  background: color-mix(in oklab, var(--color-card) 84%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--color-card);
   color: var(--color-muted);
   font-size: 0.625rem;
   font-weight: 650;
@@ -398,11 +396,14 @@ html.lenis body {
 }
 
 /* ============================================================
-   Statements: pinned, scrubbed word-by-word sequence
+   Statements: staged push sequence with one-time word reveals
    ============================================================ */
 .statements {
   position: relative;
   background: var(--color-paper);
+}
+.statement-stage {
+  position: relative;
 }
 
 .statement-panel {
@@ -479,7 +480,6 @@ html.lenis body {
   position: absolute;
   border-radius: 9999px;
   filter: blur(92px);
-  will-change: transform;
 }
 .statement-orb--a {
   top: 6%;
@@ -487,8 +487,6 @@ html.lenis body {
   width: min(42vw, 36rem);
   height: min(42vw, 36rem);
   background: var(--st-glow-a);
-  transform: translate3d(calc(var(--sp, 0.5) * -6rem), calc(var(--sp, 0.5) * 5rem), 0)
-    scale(calc(0.95 + var(--sp, 0.5) * 0.24));
 }
 .statement-orb--b {
   bottom: -14%;
@@ -496,7 +494,6 @@ html.lenis body {
   width: min(32vw, 26rem);
   height: min(32vw, 26rem);
   background: var(--st-glow-b);
-  transform: translate3d(calc(var(--sp, 0.5) * 5rem), calc(var(--sp, 0.5) * -4rem), 0);
 }
 .statement-watermark {
   position: absolute;
@@ -507,12 +504,6 @@ html.lenis body {
   line-height: 0.8;
   letter-spacing: -0.08em;
   color: var(--st-mark);
-  transform: translate3d(
-    calc((var(--sp, 0.5) - 0.5) * 4rem),
-    calc((var(--sp, 0.5) - 0.5) * -5rem),
-    0
-  );
-  will-change: transform;
 }
 
 .statement-inner {
@@ -570,25 +561,49 @@ html.lenis body {
   height: 100%;
   background: var(--st-accent);
   transform-origin: left center;
-  transform: scaleX(var(--sp, 0));
+  transform: scaleX(1);
+}
+.js .statement-progress > span {
+  transform: scaleX(0);
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js .statement-panel.is-revealed .statement-progress > span {
+  transform: scaleX(1);
+}
+
+/* Staged mode is added by motion.ts only on desktop-sized viewports with
+   motion allowed. Without it the three panels stay in normal document flow. */
+.statements.is-staged {
+  height: 300vh;
+  /* Native scrolling (touch / coarse pointer) cancels html's scroll-padding-top
+     so the pinned stage lands flush with the top edge, like the JS handler. */
+  scroll-margin-top: -5.5rem;
+}
+.statements.is-staged .statement-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-paper);
+}
+.statements.is-staged .statement-panel {
+  position: absolute;
+  inset: 0;
+  height: 100vh;
+  border-top: 0;
+}
+.statements.is-staged .statement-sticky {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+.statements.is-staged .statement-panel:not(:first-child) {
+  transform: translate3d(0, 100%, 0);
   will-change: transform;
 }
 
-@media (min-width: 768px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  .statement-panel {
-    height: 180vh;
-  }
-  .statement-sticky {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    min-height: 0;
-    padding: 0;
-  }
-}
-
 /* ============================================================
-   Word splitting, reveals and scroll-scrubbed text
+   Word splitting, reveals and statement text
    ============================================================ */
 .js [data-reveal] {
   opacity: 0;
@@ -600,16 +615,13 @@ html.lenis body {
 }
 .js [data-reveal].is-visible {
   opacity: 1;
-  transform: none;
+  /* Keep a 3D transform at rest so the layer stays composited and the
+     transition never invalidates layout on the reveal frame. */
+  transform: translate3d(0, 0, 0);
 }
 
-.js [data-split-reveal]:not(.is-split) {
+.js [data-split-reveal]:not(.is-split):not(.is-visible) {
   visibility: hidden;
-}
-#work-research,
-#work-engineering,
-#work-more {
-  scroll-margin-top: 1rem;
 }
 .word {
   display: inline-block;
@@ -620,7 +632,6 @@ html.lenis body {
 }
 .word-inner {
   display: inline-block;
-  will-change: transform;
 }
 .js [data-split-reveal] .word-inner {
   opacity: 0;
@@ -632,48 +643,33 @@ html.lenis body {
 }
 .js [data-split-reveal].is-visible .word-inner {
   opacity: 1;
-  transform: none;
+  /* Stay on the compositor after the reveal; `none` drops the 3D layer
+     mid-transition and forces a layout invalidation for every word. */
+  transform: translate3d(0, 0, 0);
 }
 
-.scrub-word {
+/* Statement text: masked word reveal triggered once per panel arrival. */
+.statement-text .word-inner {
   display: inline-block;
-  will-change: opacity, transform;
 }
-.scrub-ready .scrub-word {
-  opacity: 0.14;
+.js .statement-text.is-split .word-inner {
+  opacity: 0;
+  transform: translate3d(0, 112%, 0);
+  transition:
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s ease;
+  transition-delay: calc(var(--wi, 0) * 36ms);
+}
+.js .statement-panel.is-revealed .statement-text.is-split .word-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 /* ============================================================
-   Section wipe reveal + sub-section backgrounds
+   Sub-section backgrounds
    ============================================================ */
-.section-wipe {
-  position: relative;
-  isolation: isolate;
-  --wipe-p: 1;
-}
-.js .section-wipe {
-  --wipe-p: 0;
-}
-.section-wipe::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--wipe-bg, var(--color-paper-deep));
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    #000 calc(var(--wipe-p) * 145% - 45%),
-    transparent calc(var(--wipe-p) * 145%)
-  );
-  mask-image: linear-gradient(
-    90deg,
-    #000 calc(var(--wipe-p) * 145% - 45%),
-    transparent calc(var(--wipe-p) * 145%)
-  );
-  will-change: mask-image;
-}
-.section-wipe--tint {
-  --wipe-bg: linear-gradient(180deg, #e9e3e0 0%, var(--color-paper) 100%);
+.section-tint {
+  background: linear-gradient(180deg, #e9e3e0 0%, var(--color-paper) 100%);
 }
 
 /* ============================================================
@@ -756,7 +752,7 @@ html.lenis body {
   display: block;
   height: 100%;
   transform-origin: left center;
-  transform: scaleX(var(--work-p, 0));
+  transform: scaleX(0);
   background: linear-gradient(90deg, var(--color-accent), var(--color-tan));
   will-change: transform;
 }
@@ -776,7 +772,7 @@ html.lenis body {
   border-radius: 2px;
   background: linear-gradient(180deg, var(--color-accent), var(--color-tan));
   transform-origin: top center;
-  transform: scaleY(var(--timeline-p, 0));
+  transform: scaleY(0);
   will-change: transform;
 }
 .timeline-dot {
@@ -785,7 +781,7 @@ html.lenis body {
     border-color 0.35s ease,
     box-shadow 0.35s ease;
 }
-.timeline-item.is-visible .timeline-dot {
+.timeline-item.is-reached .timeline-dot {
   background-color: var(--color-accent);
   border-color: var(--color-ink);
   box-shadow: 0 0 0 5px rgb(255 184 29 / 0.24);
@@ -807,7 +803,6 @@ html.lenis body {
   -webkit-text-stroke: 1px rgb(239 236 236 / 0.16);
   pointer-events: none;
   user-select: none;
-  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -822,17 +817,14 @@ html.lenis body {
     transition: none !important;
   }
   .js [data-split-reveal] .word-inner,
-  .scrub-ready .scrub-word {
+  .js .statement-text .word-inner {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
-  .statement-watermark,
-  .statement-orb {
-    transform: none !important;
-  }
-  .js .section-wipe {
-    --wipe-p: 1 !important;
+  .js .statement-progress > span {
+    transform: scaleX(1) !important;
+    transition: none !important;
   }
   *,
   *::before,
