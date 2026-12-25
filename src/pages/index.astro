@@ -58,7 +58,6 @@ import { researchFocus, manuscripts, references } from '../data/research';
 
           <div data-reveal style="--reveal-delay: 300ms" class="mt-8 flex flex-wrap items-center gap-3">
             <a href="#work" class="btn btn-primary">View selected work <span class="arrow" aria-hidden="true">→</span></a>
-            <a href={site.cv} download class="btn btn-secondary">Download CV</a>
           </div>
         </div>
 
@@ -111,24 +110,6 @@ import { researchFocus, manuscripts, references } from '../data/research';
           <dd class="mt-1 text-sm text-muted">Autonomous Systems · H-BRS</dd>
         </div>
       </dl>
-
-      <div data-reveal style="--reveal-delay: 260ms" class="mt-10 flex justify-center">
-        <a
-          href="#work"
-          class="scroll-cue"
-          aria-label="Scroll to selected work"
-        >
-          <span>Scroll</span>
-          <span class="scroll-cue__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <path d="M12 4v15m0 0-5.5-5.5M12 19l5.5-5.5" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <path d="M12 4v15m0 0-5.5-5.5M12 19l5.5-5.5" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-          </span>
-        </a>
-      </div>
     </div>
   </section>
 
@@ -161,9 +142,8 @@ import { researchFocus, manuscripts, references } from '../data/research';
               <span class="work-step__flag" aria-hidden="true" />
             </a>
           </div>
-          <div class="mt-6 flex items-center gap-3">
-            <span class="work-progress block flex-1"><span></span></span>
-            <span class="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted">Scroll</span>
+          <div class="mt-6">
+            <span class="work-progress block"><span></span></span>
           </div>
         </aside>
 

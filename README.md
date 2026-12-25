@@ -92,7 +92,7 @@ The scroll experience is deliberately framework-free: no GSAP, no ScrollTrigger 
 
 - **One frame loop.** `src/scripts/motion.ts` creates Lenis with `autoRaf: false` and drives it from a single `requestAnimationFrame` loop. `lenis.raf(time)` runs first, then every scroll-linked update reads the same scroll value in the same tick. Element offsets are cached and re-measured only on load, resize, font load or a mode change, so nothing reads layout while scrolling.
 - **Fine pointers only.** Lenis runs on devices matching `(pointer: fine)`. Touch and other coarse pointers keep native scrolling and update from a passive `scroll` listener.
-- **Shared viewport lines.** A reading line at 45% of the viewport drives the nav, section rail, work outline and timeline dots. Grouped reveals fire at 85% of the viewport. Anchor clicks land sections 88px below the top to clear the fixed header (matching `scroll-padding-top: 5.5rem`), including the hero scroll cue into selected work.
+- **Shared viewport lines.** A reading line at 45% of the viewport drives the nav, section rail, work outline and timeline dots. Grouped reveals fire at 85% of the viewport. Anchor clicks land sections 88px below the top to clear the fixed header (matching `scroll-padding-top: 5.5rem`).
 - **Compositor-only movement.** Section tints and orb glows are static. Only the hero grid, headshot, progress bars and timeline line move during scroll. Word reveals keep a composited rest transform, so reveal transitions never invalidate layout.
 - **Graceful fallbacks.** Without JavaScript, or with `prefers-reduced-motion: reduce`, all text is visible immediately and scrolling stays native. Reveals on small screens use an intersection observer instead of any staged sequence.
 

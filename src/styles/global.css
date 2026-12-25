@@ -340,64 +340,6 @@ html.lenis body {
   box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-accent) 22%, transparent);
 }
 
-.scroll-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  color: var(--color-muted);
-  font-size: 0.68rem;
-  font-weight: 650;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  transition: color 0.2s ease;
-}
-.scroll-cue:hover {
-  color: var(--color-ink);
-}
-.scroll-cue__icon {
-  position: relative;
-  display: block;
-  width: 1.45rem;
-  height: 1.45rem;
-  overflow: hidden;
-  color: var(--color-accent-dark);
-}
-.scroll-cue__icon svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  animation: cue-out 2.7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-.scroll-cue__icon svg + svg {
-  animation-name: cue-in;
-}
-@keyframes cue-out {
-  0%,
-  38% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  58%,
-  100% {
-    transform: translateY(130%);
-    opacity: 0;
-  }
-}
-@keyframes cue-in {
-  0%,
-  48% {
-    transform: translateY(-130%);
-    opacity: 0;
-  }
-  64%,
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-
 /* ============================================================
    Word splitting and reveals
    ============================================================ */
