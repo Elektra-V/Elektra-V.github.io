@@ -59,7 +59,6 @@ import { researchFocus, manuscripts, references } from '../data/research';
           <div data-reveal style="--reveal-delay: 300ms" class="mt-8 flex flex-wrap items-center gap-3">
             <a href="#work" class="btn btn-primary">View selected work <span class="arrow" aria-hidden="true">→</span></a>
             <a href={site.cv} download class="btn btn-secondary">Download CV</a>
-            <a href={`mailto:${site.email}`} class="btn btn-ghost">Email me</a>
           </div>
         </div>
 
@@ -273,20 +272,11 @@ import { researchFocus, manuscripts, references } from '../data/research';
       </div>
 
       <div data-reveal class="mt-6 rounded-3xl border border-line bg-card p-6 sm:p-7">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-          <div class="max-w-xl">
-            <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-muted">References</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Supervisors and mentors who have guided my research projects. For reference requests or unpublished work,
-              please get in touch.
-            </p>
-          </div>
-          <a
-            href={`mailto:${site.email}?subject=${encodeURIComponent('Question about your research')}`}
-            class="shrink-0 font-medium text-accent-dark hover:text-accent-deep"
-          >
-            Email me <span class="arrow" aria-hidden="true">→</span>
-          </a>
+        <div class="max-w-xl">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-muted">References</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Supervisors and mentors who have guided my research projects.
+          </p>
         </div>
         <ul class="mt-5 grid gap-x-8 gap-y-4 border-t border-line pt-5 sm:grid-cols-2">
           {
@@ -478,61 +468,29 @@ import { researchFocus, manuscripts, references } from '../data/research';
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section id="contact" class="py-20 sm:py-24">
+  <section id="contact" class="border-t border-line py-20 sm:py-24">
     <div class="mx-auto max-w-6xl px-6">
-      <div
-        data-reveal
-        class="relative overflow-hidden rounded-[2rem] border border-line bg-ink px-7 py-12 text-paper sm:px-12 sm:py-16"
-      >
-        <span class="contact-watermark" data-parallax="0.08" aria-hidden="true">Vedika</span>
-        <div
-          class="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-accent/40 blur-3xl"
-          aria-hidden="true"
+      <SectionHeader kicker="06 · Contact" title="Get in touch." />
+      <div data-reveal style="--reveal-delay: 120ms" class="mt-8 flex flex-wrap items-center gap-3">
+        <a href={`mailto:${site.email}`} class="btn btn-primary">
+          Email <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a
+          href={site.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-accent-dark transition-colors hover:text-accent-deep"
         >
-        </div>
-        <div
-          class="pointer-events-none absolute -bottom-28 -left-16 size-64 rounded-full bg-tan/30 blur-3xl"
-          aria-hidden="true"
+          LinkedIn <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a
+          href={site.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-accent-dark transition-colors hover:text-accent-deep"
         >
-        </div>
-
-        <div class="relative max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">06 · Contact</p>
-          <h2 data-split-reveal class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Let’s develop LLM systems that are reliable and rigorously evaluated.
-          </h2>
-          <p class="mt-4 text-base leading-relaxed text-paper/80">
-            I’m open to applied AI, research and PhD opportunities where evaluation and engineering are both valued.
-            Email is the best way to reach me.
-          </p>
-
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <a href={`mailto:${site.email}`} class="btn bg-paper text-ink hover:bg-accent">
-              Email me <span class="arrow" aria-hidden="true">→</span>
-            </a>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn border border-white/20 text-paper hover:border-white/60"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn border border-white/20 text-paper hover:border-white/60"
-            >
-              GitHub
-            </a>
-          </div>
-
-          <a
-            href={`mailto:${site.email}`}
-            class="mt-6 inline-block text-sm font-medium text-paper/80 underline decoration-paper/30 underline-offset-4 transition-colors hover:text-accent"
-          >{site.email}</a>
-        </div>
+          GitHub <span class="arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>

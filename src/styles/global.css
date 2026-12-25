@@ -579,21 +579,6 @@ html.lenis body {
 /* ============================================================
    Contact panel
    ============================================================ */
-.contact-watermark {
-  position: absolute;
-  right: -0.05em;
-  bottom: -0.22em;
-  z-index: 0;
-  color: transparent;
-  font-size: clamp(11rem, 25vw, 20rem);
-  font-weight: 700;
-  line-height: 0.76;
-  letter-spacing: -0.08em;
-  -webkit-text-stroke: 1px rgb(239 236 236 / 0.16);
-  pointer-events: none;
-  user-select: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
